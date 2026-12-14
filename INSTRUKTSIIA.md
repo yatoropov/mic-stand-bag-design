@@ -13,7 +13,8 @@
 ## 2. Файли проєкту
 * **3D-ескізи (рендери):** [renders/3d_sketch_exterior.jpg](renders/3d_sketch_exterior.jpg) (зовнішній вигляд) та [renders/3d_sketch_cutaway.jpg](renders/3d_sketch_cutaway.jpg) (розріз і внутрішня будова)
 * **Інтерактивна 3D-модель (у браузері):** [3d-model.html](3d-model.html) (можна крутити на 360°, відкривати кришку, висувати стійки, вмикати прозорий режим X-Ray)
-* **Друкована технічна книга проєкту:** [vykroika.html](vykroika.html) (відкрити в браузері → `Ctrl+P` для друку або збереження у PDF)
+* **Детальний покроковий мануал зі збірки після розкрою (зі схемами вузлів і чеклістом):** [manual.html](manual.html)
+* **Друкована технічна книга проєкту:** [index.html](index.html) / [vykroika.html](vykroika.html) (відкрити в браузері → `Ctrl+P` для друку або збереження у PDF)
 * **Векторні викройки 1:10 (SVG):**
   * [vykroika-list1-tkanina.svg](vykroika-list1-tkanina.svg) — Лист 1 (Зовнішня тканина, карта розкрою на рулоні 150 см)
   * [vykroika-list2-vnutrishni.svg](vykroika-list2-vnutrishni.svg) — Лист 2 (Підкладка, Y-розділювач, піна, HDPE, переріз)

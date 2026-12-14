@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мануал зі збірки після розкрою — Тубус для 3 стійок-журавлів</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #d97706;
+      --accent-bg: #fef3c7;
+      --blue: #0284c7;
+      --blue-bg: #e0f2fe;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Sticky responsive header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.28);
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.09);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .btn:hover { background: rgba(255,255,255,0.18); }
+    .btn-primary {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #f59e0b;
+    }
+    .btn-primary:hover { background: #fbbf24; }
+
+    /* Progress bar strip */
+    .progress-bar-wrap {
+      background: #1e293b;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 8px 16px;
+    }
+    .progress-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #22c55e);
+      transition: width 0.25s ease;
+    }
+    .reset-btn {
+      background: none;
+      border: 1px solid #475569;
+      color: #94a3b8;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { color: #fff; border-color: #94a3b8; }
+
+    /* Quick stage jump pills */
+    .stage-nav {
+      max-width: 1020px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .stage-pill {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .stage-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .container {
+      max-width: 1020px;
+      margin: 14px auto 48px;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      scroll-margin-top: 115px;
+    }
+    .stage-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .stage-num {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-title-wrap h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+    .stage-meta {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-info {
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Checkable steps */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .check-item:hover { border-color: #94a3b8; }
+    .check-item.done {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+    .check-item.done .step-text {
+      color: #4b5563;
+      text-decoration: line-through;
+      text-decoration-color: #86efac;
+    }
+    .check-item input[type="checkbox"] {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      accent-color: #16a34a;
+      cursor: pointer;
+    }
+    .step-text {
+      font-size: 14.5px;
+      flex: 1;
+    }
+    .step-text strong {
+      color: var(--ink);
+    }
+
+    /* Callouts */
+    .callout {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      border-left: 4px solid;
+    }
+    .callout-tip {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: #0c4a6e;
+    }
+    .callout-warn {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+      color: #78350f;
+    }
+    .callout-danger {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #7f1d1d;
+    }
+    .callout strong { display: inline; }
+
+    /* Technical SVG diagrams */
+    .diagram-box {
+      margin-top: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 640px) {
+      .topbar { padding: 10px 12px; }
+      .topbar h1 { font-size: 15px; }
+      .btn { padding: 6px 10px; font-size: 12px; }
+      .stage-card { padding: 14px; border-radius: 12px; }
+      .stage-head { gap: 10px; }
+      .stage-title-wrap h2 { font-size: 16px; }
+      .check-item { padding: 10px 11px; gap: 10px; }
+      .step-text { font-size: 14px; }
+      .stage-num { width: 32px; height: 32px; font-size: 14px; }
+    }
+
+    @media print {
+      .topbar, .progress-bar-wrap, .stage-nav { display: none; }
+      body { background: #fff; }
+      .stage-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>Мануал зі збірки тубуса (після розкрою)</h1>
+      <div class="nav-links">
+        <a class="btn" href="index.html">← Викройка</a>
+        <a class="btn btn-primary" href="3d-model.html">3D-модель</a>
+        <button class="btn" onclick="window.print()">Друк / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-inner">
+      <span id="progressText">Виконано: 0 / 0</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <button class="reset-btn" id="resetProgress">Скинути</button>
+    </div>
+  </div>
+
+  <nav class="stage-nav" aria-label="Навігація по етапах">
+    <a class="stage-pill" href="#s0">0. Підготовка</a>
+    <a class="stage-pill" href="#s1">1. Кишеня</a>
+    <a class="stage-pill" href="#s2">2. Корпус + стропи</a>
+    <a class="stage-pill" href="#s3">3. Дно + ніжки</a>
+    <a class="stage-pill" href="#s4">4. Кришка + №10</a>
+    <a class="stage-pill" href="#s5">5. Y-розділювач</a>
+    <a class="stage-pill" href="#s6">6. Труба + піна</a>
+    <a class="stage-pill" href="#s7">7. Вшивання торців</a>
+    <a class="stage-pill" href="#s8">8. Фінал</a>
+  </nav>
+
+  <main class="container">
+    <!-- STAGE 0 -->
+    <section class="stage-card" id="s0">
+      <div class="stage-head">
+        <div class="stage-num">0</div>
+        <div class="stage-title-wrap">
+          <h2>Підготовка деталей після розкрою та налаштування машинки</h2>
+          <div class="stage-meta">
+            <span class="pill-info">⏱ ~20 хв</span>
+            <span class="pill-info">Голка №100–110 · Нитка Titan 40 · Стібок 3.5–4.0 мм</span>
+          </div>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-id="s0-1"><span class="step-text"><strong>Оплавте всі зрізи стропи (40 мм) та окантовочної тасьми</strong> запальничкою або паяльником, щоб нейлон/поліпропілен не сипався у швах. Відразу підпишіть крейдою відрізки: 2×86 см (бандажі), 2×110 см (ручки), 2×14 см (D-кільця), 1×150 см (ремінь), 1×34 см (торцева ручка).</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s0-2"><span class="step-text"><strong>Перенесіть розмітку на лицьову сторону корпуса (Деталь 1, 115×85 см):</strong> проведіть дві лінії кругових строп на відстані <strong>31.5 см</strong> і <strong>83.5 см</strong> від лівого зрізу (це 30 і 82 см від чистої лінії шва дна). Між ними обведіть прямокутник кишені <strong>44×16 см</strong> (відступ по 2 см до строп).</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s0-3"><span class="step-text"><strong>Перенесіть розмітку на плоску підкладку (Деталь 1а, 115×80 см):</strong> проведіть дві лінії вздовж довжини на відстані <strong>27.2 см</strong> і <strong>52.8 см</strong> від верхнього краю — сюди вшиватимуться крила №2 і №3 Y-розділювача.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s0-4"><span class="step-text"><strong>Обробить пластик HDPE (Деталь 2 та 3в):</strong> на поздовжній смузі 108×14 см скругліть усі 4 кути радіусом <strong>R2 см</strong>, а всі торці обох деталей злегка зачистіть наждачкою, щоб не було гострих задирок.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s0-5"><span class="step-text"><strong>Налаштуйте швейну машинку на тестовому клаптику:</strong> встановіть голку №100 або №110 (Jeans / Heavy Duty), нитку №40 і довжину стібка <strong>3.5–4.0 мм</strong>. На товстих ділянках дрібний стібок (2 мм) перерізає волокна Oxford!</span></li>
+      </ul>
+      <div class="callout callout-tip">
+        <strong>Лайфхак:</strong> при роботі з Oxford 1680D і піною шпильки важко проколюють матеріал — використовуйте <strong>прищіпки-кліпси для тканини</strong> або канцелярські біндери 19–25 мм.
+      </div>
+    </section>
+
+    <!-- STAGE 1 -->
+    <section class="stage-card" id="s1">
+      <div class="stage-head">
+        <div class="stage-num">1</div>
+        <div class="stage-title-wrap">
+          <h2>Збірка зовнішньої 3D-кишені (Деталі 7а, 7б, 7в + блискавка №8)</h2>
+          <div class="stage-meta">
+            <span class="pill-info">⏱ ~40 хв</span>
+            <span class="pill-info">Припуск: 1.5 см</span>
+            <span class="pill-info">Готовий розмір: 44 × 16 × 6 см</span>
+          </div>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-id="s1-1"><span class="step-text"><strong>Зберіть верхній ботаник із блискавкою №8 (60 см):</strong> складіть «бутербродом» — зовнішня смуга 7б (61×4.5 см) лицем догори → блискавка №8 зубцями донизу → підкладка 7б-п лицем донизу. Прострочіть вздовж блискавки (лапка для блискавок), виверніть і зробіть закріпну <strong>відстрочку 2 мм</strong> від зубців. Повторіть із другою стороною блискавки. Одягніть <strong>2 бігунки №8</strong> назустріч один одному!</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s1-2"><span class="step-text"><strong>Замкніть ботаник у кільце (периметр 116 см):</strong> прикладіть нижній ботаник 7в (61×9 см + підкладка 7в-п) до обох торців верхнього ботаника 7б з блискавкою, зшийте короткі шви (припуск 1.5 см), розверніть і відстрочіть біля стиків, щоб блискавка була зафіксована.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s1-3"><span class="step-text"><strong>Підготуйте передню стінку 7а (47×19 см):</strong> вкладіть між зовнішньою деталлю 7а і підкладкою 7а-п піну 4–5 мм (43×15 см), зафіксуйте її по центру клеєм-спреєм або двостороннім скотчем і прокладіть допоміжну строчку по краю припуску (на 5 мм від зрізу), не зачіпаючи піну.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s1-4"><span class="step-text"><strong>Пришийте передню стінку 7а до кільця ботаника:</strong> знайдіть 4 середини на стінці 7а та на кільці ботаника, сколіть кліпсами. На 4-х заокруглених кутах (R2.5 см) зробіть на припуску ботаника часті <strong>надсічки глибиною 8 мм</strong> кожні 1.5 см — так кут ляже ідеально рівно. Зшийте по колу (припуск 1.5 см) і обробіть внутрішній припуск окантовочною тасьмою.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s1-5"><span class="step-text"><strong>Підготуйте задній (відкритий) край кишені:</strong> підверніть вільний край ботаника всередину на <strong>1.5 см</strong> і прострочіть на 3 мм від згину (або просто обкантуйте його тасьмою — тоді кишеню буде ще простіше пришити внакладку на корпус!).</span></li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 740 175" xmlns="http://www.w3.org/2000/svg">
+          <rect width="740" height="175" fill="#f8fafc" rx="8"/>
+          <text x="370" y="24" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#0f172a">Схема вшивання блискавки №8 (кишеня) та №10 (кришка) «бутербродом»</text>
+          <!-- Left: before flip -->
+          <g transform="translate(30, 44)">
+            <text x="150" y="14" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0369a1">1. Складання перед прострочкою</text>
+            <rect x="20" y="34" width="260" height="16" rx="3" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5"/>
+            <text x="150" y="46" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#1e3a8a">Підкладка (лицем ДОНИЗУ)</text>
+            <rect x="65" y="54" width="170" height="12" rx="2" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+            <text x="150" y="64" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#fff">Блискавка (зубцями ДОНИЗУ)</text>
+            <rect x="20" y="70" width="260" height="18" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="150" y="83" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#fff">Зовнішня тканина Oxford (лицем ДОГОРИ)</text>
+            <line x1="215" y1="26" x2="215" y2="98" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="223" y="106" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#dc2626">Шов 8–10 мм</text>
+          </g>
+          <!-- Arrow -->
+          <path d="M 340 96 L 390 96" stroke="#475569" stroke-width="3" marker-end="url(#arr)"/>
+          <polygon points="388,89 402,96 388,103" fill="#475569"/>
+          <!-- Right: after flip + topstitch -->
+          <g transform="translate(415, 44)">
+            <text x="145" y="14" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#15803d">2. Після вивертання + відстрочка</text>
+            <rect x="15" y="48" width="125" height="16" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="15" y="66" width="125" height="14" rx="3" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5"/>
+            <rect x="140" y="54" width="44" height="14" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+            <text x="162" y="64" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#fff">Зубці</text>
+            <rect x="184" y="48" width="105" height="16" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="184" y="66" width="105" height="14" rx="3" fill="#dbeafe" stroke="#1e40af" stroke-width="1.5"/>
+            <line x1="130" y1="36" x2="130" y2="90" stroke="#16a34a" stroke-width="2" stroke-dasharray="3 2"/>
+            <line x1="194" y1="36" x2="194" y2="90" stroke="#16a34a" stroke-width="2" stroke-dasharray="3 2"/>
+            <text x="162" y="106" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#15803d">Відстрочка 2–3 мм (не дає тканині потрапляти в бігунок)</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-card" id="s2">
+      <div class="stage-head">
+        <div class="stage-num">2</div>
+        <div class="stage-title-wrap">
+          <h2>Монтаж кишені, силових строп, ручок і D-кілець на ПЛОСКИЙ корпус</h2>
+          <div class="stage-meta">
+            <span class="pill-info">⏱ ~45 хв</span>
+            <span class="pill-info">Деталь 1 (115×85 см) + стропи 40 мм</span>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-warn" style="margin-top:0; margin-bottom:14px;">
+        <strong>Золоте правило:</strong> усю зовнішню фурнітуру пришиваємо на <strong>розгорнутий плоский прямокутник Деталі 1</strong> ДО зшивання його в циліндр! Після зшивання труби підлізти машинкою в середину буде неможливо.
+      </div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-id="s2-1"><span class="step-text"><strong>Пришийте готову зовнішню кишеню на Деталь 1:</strong> поєднайте підвернутий край кишені з розміткою 44×16 см, зафіксуйте двостороннім скотчем і пришийте по всьому периметру на відстані 3 мм від згину (зручно шити, відкривши блискавку кишені навстіж!).</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s2-2"><span class="step-text"><strong>Пришийте 2 кругові силові стропи А і Б (по 86 см):</strong> покладіть стропи вздовж розмічених ліній (31.5 см і 83.5 см від лівого краю). Прострочіть обидва краї кожної стропи, <strong>не доходячи по 8 см до верхнього і нижнього країв Деталі 1</strong> (ці вільні «хвостики» ми замкнемо внахльост після зшивання труби).</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s2-3"><span class="step-text"><strong>Вшийте 2 петлі під металеві D-кільця (по 14 см):</strong> продіньте металеві півкільця 40 мм, складіть петлі навпіл і пришийте їх прямо поверх кругових строп А і Б (на тильній верхній лінії, ~4 см за лінією ручок) <strong>конвертним швом</strong>.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s2-4"><span class="step-text"><strong>Пришийте 2 поздовжні ручки (по 110 см):</strong> кожну ручку розкладіть між стропами А і Б з утворенням зручної вільної дуги ~68 см (ручки паралельно одна одній на відстані ~6–7 см). Кінці по <strong>18 см</strong> підверніть на 2 см і пришийте поверх кругових строп <strong>подвійним конвертом («квадрат + хрест»)</strong> — саме цей вузол тримає 12 кг!</span></li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 740 185" xmlns="http://www.w3.org/2000/svg">
+          <rect width="740" height="185" fill="#f8fafc" rx="8"/>
+          <text x="370" y="24" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#0f172a">Схема силового конвертного шва (вузол кріплення ручок і D-кілець)</text>
+
+          <!-- Vertical wrap-around band -->
+          <rect x="110" y="40" width="76" height="130" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <text x="148" y="162" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#cbd5e1">Кругова стропа</text>
+
+          <!-- Horizontal handle end overlapping -->
+          <rect x="45" y="72" width="230" height="60" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+          <text x="235" y="106" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#e2e8f0">До дуги ручки →</text>
+
+          <!-- Box-X stitch on intersection (118..178, 80..124) -->
+          <rect x="118" y="80" width="60" height="44" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="6 3"/>
+          <line x1="118" y1="80" x2="178" y2="124" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 3"/>
+          <line x1="178" y1="80" x2="118" y2="124" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 3"/>
+
+          <!-- Secondary box on tail -->
+          <rect x="54" y="80" width="52" height="44" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
+          <line x1="54" y1="80" x2="106" y2="124" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <line x1="106" y1="80" x2="54" y2="124" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+          <!-- Explanatory text right -->
+          <g transform="translate(315, 52)">
+            <text x="0" y="14" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#0f172a">Чому такий вузол не відривається:</text>
+            <text x="0" y="38" font-family="Segoe UI, Arial" font-size="12.5" fill="#334155">1. <tspan font-weight="700" fill="#b45309">Жовтий конверт</tspan> зшиває ручку прямо з круговою</text>
+            <text x="16" y="55" font-family="Segoe UI, Arial" font-size="12.5" fill="#334155">стропою — вага передається на кільце, а не на тканину.</text>
+            <text x="0" y="79" font-family="Segoe UI, Arial" font-size="12.5" fill="#334155">2. <tspan font-weight="700" fill="#0369a1">Синій конверт</tspan> додатково фіксує підвернутий</text>
+            <text x="16" y="96" font-family="Segoe UI, Arial" font-size="12.5" fill="#334155">хвостик ручки. З вивороту можна підкласти клаптик</text>
+            <text x="16" y="113" font-family="Segoe UI, Arial" font-size="12.5" fill="#334155">Oxford 10×10 см як внутрішню накладку-підсилювач.</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-card" id="s3">
+      <div class="stage-head">
+        <div class="stage-num">3</div>
+        <div class="stage-title-wrap">
+          <h2>Збірка жорсткого торцевого дна з ручкою та ніжками (Деталь 3)</h2>
+          <div class="stage-meta">
+            <span class="pill-info">⏱ ~30 хв</span>
+            <span class="pill-info">Oxford Ø29 · Піна 10 мм Ø25 · HDPE Ø24 · Підкладка Ø27.5</span>
+          </div>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-id="s3-1"><span class="step-text"><strong>Пришийте торцеву ручку (стропа 34 см) на зовнішній диск Ø29 см:</strong> розмістіть ручку зі зсувом 4–5 см від центру (до «верхнього» краю дна — так зручніше хапати, коли сумка лежить у багажнику). Кінці по 7 см пришийте конвертним швом, підклавши з вивороту шматок Oxford для посилення.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s3-2"><span class="step-text"><strong>Встановіть 4 гумові ніжки НАСКРІЗЬ через пластик HDPE:</strong> складіть зовнішній диск Ø29 (лицем вниз) → піна 10 мм Ø25 (рівно по центру) → диск HDPE Ø24 (рівно по центру). Намітьте 4 точки по квадрату на радіусі ~8.5 см від центру (щоб не потрапити у ручку), пробийте/просвердліть отвори і закріпіть гумові ніжки на <strong>гвинти М4/М5 із широкими шайбами</strong> або довгі заклепки.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s3-3"><span class="step-text"><strong>Закрийте дно підкладкою Ø27.5 см:</strong> накрийте диск HDPE з шайбами круглою підкладкою 3а (лицем догори) і прокладіть технічну строчку по периметру на відстані <strong>8–10 мм</strong> від краю підкладки — ви отримаєте готовий щільний, ідеально рівний «млинець» дна.</span></li>
+      </ul>
+      <div class="callout callout-tip">
+        <strong>Навіщо ставити ніжки крізь HDPE:</strong> коли тубус стоїть вертикально, вся вага 3-х металевих стійок тисне на ніжки. Кріплення крізь пластиковий диск із шайбами гарантує, що ніжки ніколи не вирвуться з тканини.
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-card" id="s4">
+      <div class="stage-head">
+        <div class="stage-num">4</div>
+        <div class="stage-title-wrap">
+          <h2>Збірка кришки (Деталь 4) та кільця блискавки №10 із шарніром</h2>
+          <div class="stage-meta">
+            <span class="pill-info">⏱ ~35 хв</span>
+            <span class="pill-info">Блискавка №10 (70 см) + 2 бігунки + Деталь 5 (шарнір)</span>
+          </div>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-id="s4-1"><span class="step-text"><strong>Зберіть сендвіч кришки:</strong> складіть зовнішній диск Ø29 (лицем вниз) → піна 8 мм Ø25 (по центру) → підкладка Ø27.5 (лицем догори). Зафіксуйте всі шари технічною строчкою по краю на 8–10 мм від зрізу, не зачіпаючи піну.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s4-2"><span class="step-text"><strong>Зберіть подвійну планку-шарнір (Деталь 5, 2 шт. по 19×5 см):</strong> складіть обидві деталі виворотом одна до одної й прострочіть уздовж довгих країв (або вставте всередину тонку стропу 20 мм для надміцності). Чиста робоча довжина між швами — <strong>16.0 см</strong>.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s4-3"><span class="step-text"><strong>З'єднайте блискавку №10 (робоча дуга 66 см) із шарніром (16 см) у кільце 82 см:</strong> одягніть <strong>2 бігунки №10</strong> назустріч один одному (перевірте, щоб блискавка застібалася без перекосу!), пришийте обидва кінці блискавки до коротких торців шарніра 5 із припуском 1.5 см. Перевірте сантиметром точну довжину кола по лінії шва: має вийти <strong>82.0 см</strong>!</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s4-4"><span class="step-text"><strong>Пришийте один бік кільця блискавки до кришки:</strong> розділіть коло кришки і кільце блискавки на <strong>4 рівні чверті</strong> (поставте мітки крейдою на 12, 3, 6 і 9 годин). Сколіть кліпсами (лице до лиця), зробіть надсічки на тасьмі блискавки на 6 мм кожні 3 см, прострочіть по колу (припуск 1.5 см) та обкантуйте шов тасьмою 25–30 мм.</span></li>
+      </ul>
+    </section>
+
+    <!-- STAGE 5 -->
+    <section class="stage-card" id="s5">
+      <div class="stage-head">
+        <div class="stage-num">5</div>
+        <div class="stage-title-wrap">
+          <h2>Збірка Y-розділювача (3 відсіки) та внутрішньої підкладки</h2>
+          <div class="stage-meta">
+            <span class="pill-info">⏱ ~45 хв</span>
+            <span class="pill-info">Деталь 1а + 2а (кишеня HDPE) + 3 крила 6а/6б</span>
+          </div>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-id="s5-1"><span class="step-text"><strong>Пошийте 3 м'які крила (6а, 109×27 см):</strong> складіть кожну смугу вздовж навпіл (лицем всередину), зшийте короткі торці з припуском 1.5 см, виверніть на лице. Вставте всередину смугу піни 4 мм (<strong>105×11 см</strong>) і прострочіть відкритий довгий край, закривши піну всередині.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s5-2"><span class="step-text"><strong>Зшийте 3 крила в єдиний Y-розділювач:</strong> складіть усі 3 крила рівно по лінії згину (не по відкритому краю!) і прострочіть їх разом уздовж усієї довжини на відстані <strong>5–7 мм від згину</strong>. Якщо машинці важко брати 3 шари з піною — зсуньте піну на 1 см від згину перед прострочкою!</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s5-3"><span class="step-text"><strong>Пришийте кишеню-рукав 2а (110×17 см) на плоску підкладку 1а:</strong> розташуйте її у нижньому секторі (y = 59..76 см), підігнувши краї на 1 см. Пришийте по <strong>3 сторонах</strong> (обидві довгі + торець з боку дна). На вільному торці (з боку кришки) нашийте <strong>липучку велкро 14 см</strong> — сюди у фіналі вставиться жорсткий пластик HDPE 108×14 см.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s5-4"><span class="step-text"><strong>Пришийте Y-розділювач до плоскої підкладки 1а:</strong> відступіть 2 см від краю дна і 4 см від краю кришки. Пришийте відкритий край <strong>крила №2</strong> точно по розміченій лінії <strong>27.2 см</strong>, а край <strong>крила №3</strong> — по лінії <strong>52.8 см</strong>.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s5-5"><span class="step-text"><strong>Зшийте підкладку 1а у трубу:</strong> складіть верхній і нижній краї підкладки 1а лицем усередину, вклавши між ними край <strong>крила №1</strong> (на лінії 1.5 см). Прострочіть поздовжній шов 1.5 см. Коли вивернете підкладкову трубу — всередині утворяться <strong>3 рівних 120°-відсіки</strong>!</span></li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 740 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="740" height="200" fill="#f8fafc" rx="8"/>
+          <text x="370" y="24" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#0f172a">Як плоска підкладка + 3 крила перетворюються на Y-розділювач</text>
+
+          <!-- Step A: Flat lining -->
+          <g transform="translate(26, 48)">
+            <text x="165" y="12" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#1e40af">1. На плоскій підкладці (ширина 77 см)</text>
+            <rect x="0" y="70" width="330" height="14" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+            <!-- Wing 1 at x=0 (left edge) -->
+            <line x1="4" y1="70" x2="110" y2="30" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <text x="20" y="102" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#b45309">Крило 1 (у шов)</text>
+            <!-- Wing 2 at x=110 (25.7 cm) -->
+            <line x1="110" y1="70" x2="110" y2="30" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <text x="110" y="102" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#b45309">Крило 2 (27.2 см)</text>
+            <!-- Wing 3 at x=220 (51.3 cm) -->
+            <line x1="220" y1="70" x2="110" y2="30" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <text x="225" y="102" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#b45309">Крило 3 (52.8 см)</text>
+            <!-- Center axis dot -->
+            <circle cx="110" cy="30" r="5" fill="#dc2626"/>
+            <text x="175" y="33" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#dc2626">← Центральний шов 3-х крил</text>
+            <!-- HDPE pocket bottom -->
+            <rect x="242" y="84" width="72" height="10" fill="#cffafe" stroke="#0e7490" stroke-width="1.3"/>
+            <text x="278" y="114" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#0e7490">Кишеня HDPE 2а</text>
+          </g>
+
+          <!-- Arrow -->
+          <path d="M 380 112 L 432 112" stroke="#475569" stroke-width="3"/>
+          <polygon points="430,105 444,112 430,119" fill="#475569"/>
+          <text x="412" y="98" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#475569">Згорнути</text>
+
+          <!-- Step B: Rolled tube -->
+          <g transform="translate(560, 114)">
+            <text x="0" y="-66" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#15803d">2. Зшита підкладка (Ø24.5 см)</text>
+            <circle cx="0" cy="0" r="54" fill="#f8fafc" stroke="#1e40af" stroke-width="2.5"/>
+            <line x1="0" y1="0" x2="0" y2="53" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="0" y1="0" x2="-46" y2="-26" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="0" y1="0" x2="46" y2="-26" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="4.5" fill="#dc2626"/>
+            <path d="M -28 46 A 54 54 0 0 0 28 46" fill="none" stroke="#0891b2" stroke-width="5"/>
+            <text x="0" y="-26" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#334155">120°</text>
+            <text x="-26" y="20" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#334155">120°</text>
+            <text x="26" y="20" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#334155">120°</text>
+            <text x="0" y="72" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#0e7490">HDPE внизу (навпроти ручок)</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- STAGE 6 -->
+    <section class="stage-card" id="s6">
+      <div class="stage-head">
+        <div class="stage-num">6</div>
+        <div class="stage-title-wrap">
+          <h2>Замикання зовнішнього корпуса та вкладання піни 8 мм</h2>
+          <div class="stage-meta">
+            <span class="pill-info">⏱ ~25 хв</span>
+            <span class="pill-info">Деталь 1 + Піна 1б (110×79 см) + Підкладка 1а</span>
+          </div>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-id="s6-1"><span class="step-text"><strong>Зшийте зовнішній корпус (Деталь 1) у трубу:</strong> складіть верхній і нижній краї Деталі 1 лицем усередину, сколіть і прострочіть поздовжній шов із припуском <strong>1.5 см</strong>. Виверніть на лице, розкладіть припуски в різні боки і при бажанні прострочіть декоративним швом.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s6-2"><span class="step-text"><strong>Замкніть обидві кругові стропи А і Б у суцільні кільця:</strong> тепер дошийте залишені по 8 см «хвостики» строп поверх поздовжнього шва з нахльостом <strong>4 см</strong> та закріпіть їх конвертним швом — силовий бандаж замкнено!</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s6-3"><span class="step-text"><strong>Одягніть піну 8 мм (110×79 см) на підкладкову трубу:</strong> оберніть трубу підкладки листом піни й акуратно склейте поздовжній стик піни <strong>встик армованим скотчем</strong> (сірим сантехнічним) ззовні та зсередини.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s6-4"><span class="step-text"><strong>Вкладіть підкладку з піною всередину зовнішнього корпуса:</strong> перевірте правильну орієнтацію перед з'єднанням торців — <strong>кишеня під пластик HDPE (2а)</strong> має лежати точно внизу (протилежно верхнім ручкам), а зовнішня кишеня — збоку. Змітайте або сколіть кліпсами краї зовнішньої тканини та підкладки на обох торцях (піна відступає на 1 см углиб).</span></li>
+      </ul>
+    </section>
+
+    <!-- STAGE 7 -->
+    <section class="stage-card" id="s7">
+      <div class="stage-head">
+        <div class="stage-num">7</div>
+        <div class="stage-title-wrap">
+          <h2>Вшивання дна й кришки + окантовка внутрішніх швів</h2>
+          <div class="stage-meta">
+            <span class="pill-info">⏱ ~45 хв</span>
+            <span class="pill-info">Найвідповідальніший етап — працюйте не поспішаючи</span>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-danger" style="margin-top:0; margin-bottom:14px;">
+        <strong>Важливо перед вшиванням кришки:</strong> простежте, щоб <strong>шарнір кришки (16 см)</strong> опинився <strong>ВНИЗУ</strong> (на стороні пластику HDPE, навпроти ручок) і щоб блискавка була <strong>напіввідкрита</strong> — інакше ви не зможете вивернути тубус на лицьову сторону!
+      </div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-id="s7-1"><span class="step-text"><strong>Виверніть корпус навиворіт (без пластику HDPE всередині):</strong> оскільки поздовжній пластик ще не вставлений, тубус із піною 8 мм легко зминається і вивертається.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s7-2"><span class="step-text"><strong>Вшийте торцеве дно (Деталь 3):</strong> поставте 4 мітки (12–3–6–9 год) на лівому торці корпуса і на колі дна (простежте, щоб <strong>торцева ручка дна</strong> дивилася в бік верхніх ручок!). Зробіть надсічки на припуску корпуса на 7 мм кожні 3–4 см, сколіть кліпсами (лицем до лиця) і прострочіть по колу з припуском <strong>1.5 см</strong>.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s7-3"><span class="step-text"><strong>Окантуйте круговий шов дна:</strong> підріжте зайві нерівності припуску до 10–12 мм, охопіть увесь зріз окантовочною тасьмою 25–30 мм (складеною навпіл) і прострочіть по колу — шов стане акуратним і надміцним.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s7-4"><span class="step-text"><strong>Вшийте вільний край кільця кришки (Деталь 4+5):</strong> відкрийте блискавку кришки наполовину! Поєднайте центр шарніра (16 см) із нижньою віссю корпуса (де кишеня HDPE), сумістіть 4 чверті, сколіть кліпсами та прострочіть по колу (припуск 1.5 см). Закрийте припуск окантовочною тасьмою.</span></li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 740 185" xmlns="http://www.w3.org/2000/svg">
+          <rect width="740" height="185" fill="#f8fafc" rx="8"/>
+          <text x="370" y="24" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13.5" font-weight="700" fill="#0f172a">Метод 4-х чвертей та надсічок (як вшити кругле дно/кришку без складок)</text>
+
+          <!-- Circle with 4 clock marks -->
+          <g transform="translate(150, 108)">
+            <circle cx="0" cy="0" r="56" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="0" cy="0" r="46" fill="none" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <!-- 4 ticks -->
+            <line x1="0" y1="-63" x2="0" y2="-45" stroke="#dc2626" stroke-width="3"/>
+            <line x1="63" y1="0" x2="45" y2="0" stroke="#dc2626" stroke-width="3"/>
+            <line x1="0" y1="63" x2="0" y2="45" stroke="#dc2626" stroke-width="3"/>
+            <line x1="-63" y1="0" x2="-45" y2="0" stroke="#dc2626" stroke-width="3"/>
+            <text x="0" y="-66" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#dc2626">12 год (верх ручок)</text>
+            <text x="72" y="4" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#dc2626">3 год</text>
+            <text x="0" y="75" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#dc2626">6 год (шов / шарнір)</text>
+            <text x="-72" y="4" text-anchor="end" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#dc2626">9 год</text>
+          </g>
+
+          <!-- Snips detail right -->
+          <g transform="translate(300, 46)">
+            <text x="0" y="14" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#0f172a">3 правила ідеального кругового шва:</text>
+            <text x="0" y="40" font-family="Segoe UI, Arial" font-size="12.5" fill="#334155">1. Спершу сколіть кліпсами 4 опорні точки (12, 3, 6, 9 год),</text>
+            <text x="16" y="57" font-family="Segoe UI, Arial" font-size="12.5" fill="#334155">потім розподіліть тканину рівномірно між ними.</text>
+            <text x="0" y="81" font-family="Segoe UI, Arial" font-size="12.5" fill="#334155">2. На припуску труби зробіть <tspan font-weight="700" fill="#b45309">надсічки на 7 мм</tspan> кожні 3–4 см</text>
+            <text x="16" y="98" font-family="Segoe UI, Arial" font-size="12.5" fill="#334155">(не доходячи 5 мм до лінії шва!) — тканина легко вигнеться.</text>
+            <text x="0" y="122" font-family="Segoe UI, Arial" font-size="12.5" fill="#334155">3. Шийте <tspan font-weight="700" fill="#0369a1">по стороні круглого дна/кришки зверху</tspan> — так легше</text>
+            <text x="16" y="139" font-family="Segoe UI, Arial" font-size="12.5" fill="#334155">контролювати рівний радіус, а зубці транспортера самі припосадять трубу.</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- STAGE 8 -->
+    <section class="stage-card" id="s8">
+      <div class="stage-head">
+        <div class="stage-num">8</div>
+        <div class="stage-title-wrap">
+          <h2>Вивертання, вставляння пластику, накладка ручок і плечовий ремінь</h2>
+          <div class="stage-meta">
+            <span class="pill-info">⏱ ~25 хв</span>
+            <span class="pill-info">Деталі 2, 8, 9 + карабіни та рамка 40 мм</span>
+          </div>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-id="s8-1"><span class="step-text"><strong>Виверніть готовий тубус на лицьову сторону</strong> через відкриту кришку, розправте кругові шви дна та кришки зсередини рукою.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s8-2"><span class="step-text"><strong>Вставте поздовжнє ребро жорсткості HDPE (108×14 см)</strong> у кишеню-рукав 2а всередині підкладки та застебніть клапан на липучці. Тубус одразу стане пружним і триматиме форму!</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s8-3"><span class="step-text"><strong>Пошийте накладку на ручки (Деталь 8, 14×13 см):</strong> підігніть краї, вставте піну 4 мм (11.5×10.5 см), пришийте «гачки» липучки 25 мм (12 см) вздовж одного краю з лицьового боку, а «петлі» — вздовж протилежного краю з виворітного. Обгорніть навколо однієї ручки й прихопіть центральним швом (щоб накладка не губилася).</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s8-4"><span class="step-text"><strong>Зберіть знімний плечовий ремінь (150 см) із наплічником (Деталь 9):</strong> зшийте 2 деталі 28×9 см з піною 8 мм (25×6.5 см) всередині, нашийте зверху 2 поперечні шльовки зі стропи. Протягніть ремінь 150 см крізь наплічник, закріпіть один карабін наглухо (підгин 5 см + конверт), а другий — через трищілинну регулювальну рамку 40 мм.</span></li>
+        <li class="check-item"><input type="checkbox" data-id="s8-5"><span class="step-text"><strong>Контрольний тест:</strong> завантажте 3 складені стійки-журавлі в окремі сектори Y-розділювача <strong>важкими ніжками до торцевого дна</strong>, закрийте кришку, підніміть за ручки й на плечі — перевірте відсутність провисання та легкість відкривання блискавки.</span></li>
+      </ul>
+      <div class="callout callout-tip" style="background: var(--green-bg); border-color: var(--green); color: #14532d;">
+        <strong>Готово!</strong> Сумка розрахована на щоденне навантаження до 15 кг і надійно захищає стійки від ударів, подряпин та дощу.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'mic_bag_manual_v1';
+    const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
+    const progressText = document.getElementById('progressText');
+    const progressFill = document.getElementById('progressFill');
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch { return {}; }
+    }
+
+    function saveState(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function updateProgress() {
+      const done = checkboxes.filter(cb => cb.checked).length;
+      const total = checkboxes.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      progressText.textContent = `Виконано: ${done} / ${total} (${pct}%)`;
+      progressFill.style.width = pct + '%';
+    }
+
+    const saved = loadState();
+    checkboxes.forEach(cb => {
+      const item = cb.closest('.check-item');
+      if (saved[cb.dataset.id]) {
+        cb.checked = true;
+        item.classList.add('done');
+      }
+      cb.addEventListener('change', () => {
+        item.classList.toggle('done', cb.checked);
+        const st = loadState();
+        st[cb.dataset.id] = cb.checked;
+        saveState(st);
+        updateProgress();
+      });
+      item.addEventListener('click', (e) => {
+        if (e.target !== cb) {
+          cb.checked = !cb.checked;
+          cb.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+
+    document.getElementById('resetProgress').addEventListener('click', () => {
+      checkboxes.forEach(cb => {
+        cb.checked = false;
+        cb.closest('.check-item').classList.remove('done');
+      });
+      saveState({});
+      updateProgress();
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
