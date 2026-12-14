@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1600" width="1760" height="1600">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .sec-title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .lbl-bold { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .lbl { font: 500 12.5px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .lbl-sm { font: 500 11px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .dim { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #0369a1; }
+      .dim-warn { font: 700 11.5px 'Segoe UI', Arial, sans-serif; fill: #b45309; }
+      .cut-outer { fill: #e2e8f0; fill-opacity: 0.45; stroke: #0f172a; stroke-width: 2.2; }
+      .seam { fill: none; stroke: #0284c7; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .mark-strap { fill: #f59e0b; fill-opacity: 0.2; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 4 3; }
+      .mark-pocket { fill: #ef4444; fill-opacity: 0.06; stroke: #dc2626; stroke-width: 1.8; stroke-dasharray: 7 4; }
+    </style>
+    <pattern id="grid100" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#e2e8f0" stroke-width="0.9"/>
+      <path d="M 50 0 L 50 100 M 0 50 L 100 50" fill="none" stroke="#f1f5f9" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="1760" height="1600" class="bg"/>
+
+  <!-- HEADER -->
+  <rect x="40" y="28" width="1680" height="104" rx="10" fill="#0f172a"/>
+  <text x="68" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">ЛИСТ 1. ВИКРОЙКА ЗОВНІШНЬОЇ ТКАНИНИ — ТУБУС ДЛЯ 3 СТІЙОК-ЖУРАВЛІВ</text>
+  <text x="68" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#cbd5e1">Тканина: Oxford 1680D / 600D PU або Cordura 1000D · Розхід: 1.60 м.п. при ширині рулону 150 см · Масштаб 1:10 (10 px = 1 см)</text>
+  <text x="68" y="117" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#fbbf24">Суцільний чорний контур = лінія розкрою (З ПРИПУСКОМ 1.5 см) · Синій пунктир = лінія шва (чистий розмір)</text>
+
+  <!-- SCALE RULER -->
+  <g transform="translate(1430, 52)">
+    <rect x="0" y="0" width="260" height="56" rx="6" fill="#1e293b" stroke="#475569"/>
+    <text x="14" y="20" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">Масштаб 1:10 (клітинка = 10 см)</text>
+    <rect x="14" y="30" width="100" height="10" fill="#f59e0b"/>
+    <rect x="114" y="30" width="100" height="10" fill="#38bdf8"/>
+    <text x="14" y="51" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">0</text>
+    <text x="102" y="51" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">10 см</text>
+    <text x="198" y="51" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">20 см</text>
+  </g>
+
+  <!-- LEGEND ROW -->
+  <g transform="translate(40, 146)">
+    <rect x="0" y="0" width="1680" height="42" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <line x1="20" y1="21" x2="56" y2="21" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="64" y="25" class="lbl">Лінія розкрою (+1.5 см)</text>
+    <line x1="250" y1="21" x2="286" y2="21" class="seam"/>
+    <text x="294" y="25" class="lbl">Лінія шва (готовий розмір)</text>
+    <rect x="495" y="12" width="28" height="18" class="mark-strap"/>
+    <text x="532" y="25" class="lbl">Силові кругові стропи 40 мм</text>
+    <line x1="755" y1="21" x2="791" y2="21" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 4"/>
+    <text x="800" y="25" class="lbl">Зона пришивання кишені (44×16 см)</text>
+    <rect x="1060" y="13" width="20" height="16" fill="#0f172a" fill-opacity="0.28" stroke="#0f172a"/>
+    <text x="1088" y="25" class="lbl">Зони конвертного пришивання ручок і D-кілець</text>
+  </g>
+
+  <!-- CUTTING LAYOUT: ROLL 155 x 128 cm shown (of 150 cm roll width) -->
+  <g transform="translate(80, 232)">
+    <rect x="0" y="0" width="1550" height="1280" fill="url(#grid100)" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 6"/>
+    <text x="0" y="-12" class="dim">← Довжина відрізу тканини: 155–160 см (нитка основи горизонтальна →) →</text>
+    <text x="-18" y="640" class="dim" transform="rotate(-90, -18, 640)" text-anchor="middle">Ширина рулону 150 см (використано 124 см, 26 см вільний край)</text>
+
+    <!-- DETAIL 1: MAIN OUTER BODY 115 x 85 cm -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="1150" height="850" class="cut-outer"/>
+      <rect x="15" y="15" width="1120" height="820" class="seam"/>
+
+      <!-- Strap A at 30 cm from left seam (x = 15 + 300 = 315, width 40 -> 295..335) -->
+      <rect x="295" y="15" width="40" height="820" class="mark-strap"/>
+      <text x="315" y="50" class="dim-warn" text-anchor="middle">Стропа А</text>
+      <text x="315" y="66" class="dim-warn" text-anchor="middle">30 см від дна</text>
+
+      <!-- Strap B at 82 cm from left seam (x = 15 + 820 = 835, width 40 -> 815..855) -->
+      <rect x="815" y="15" width="40" height="820" class="mark-strap"/>
+      <text x="835" y="50" class="dim-warn" text-anchor="middle">Стропа Б</text>
+      <text x="835" y="66" class="dim-warn" text-anchor="middle">82 см від дна</text>
+
+      <!-- Handle & D-ring anchor boxes -->
+      <rect x="295" y="96" width="40" height="32" fill="#0f172a" fill-opacity="0.28" stroke="#0f172a"/>
+      <rect x="295" y="156" width="40" height="32" fill="#0f172a" fill-opacity="0.28" stroke="#0f172a"/>
+      <rect x="815" y="96" width="40" height="32" fill="#0f172a" fill-opacity="0.28" stroke="#0f172a"/>
+      <rect x="815" y="156" width="40" height="32" fill="#0f172a" fill-opacity="0.28" stroke="#0f172a"/>
+      <text x="575" y="144" class="lbl-sm" text-anchor="middle">↑ Кріплення 2 поздовжніх ручок (міжцентровий проміжок 52 см) + 2 D-кільця під плечовий ремінь ↑</text>
+
+      <!-- Pocket attachment zone (44 x 16 cm between straps: x=355..795, y=215..375) -->
+      <rect x="355" y="215" width="440" height="160" rx="25" class="mark-pocket"/>
+      <text x="575" y="280" class="lbl-bold" fill="#b91c1c" text-anchor="middle">МІСЦЕ ПРИШИВАННЯ ЗОВНІШНЬОЇ КИШЕНІ</text>
+      <text x="575" y="300" class="lbl" fill="#b91c1c" text-anchor="middle">44.0 × 16.0 см (зазор по 2 см до строп А і Б)</text>
+      <text x="575" y="318" class="lbl-sm" fill="#b91c1c" text-anchor="middle">Боковий квадрант корпуса (90° від лінії ручок)</text>
+
+      <!-- Main Label -->
+      <text x="575" y="452" class="lbl-bold" font-size="18" text-anchor="middle">ДЕТАЛЬ 1. КОРПУС ЗОВНІШНІЙ (1 шт.)</text>
+      <text x="575" y="476" class="dim" font-size="15" text-anchor="middle">Розкрій: 115.0 × 85.0 см · Готовий (по шву): 112.0 × 82.0 см</text>
+      <text x="575" y="498" class="lbl" text-anchor="middle">Готовий діаметр тубуса по лінії шва: Ø26.1 см (внутрішній Ø24.5 см після піни 8 мм)</text>
+
+      <!-- Bottom stiffener projection -->
+      <rect x="35" y="575" width="1080" height="140" fill="none" stroke="#0e7490" stroke-width="1.4" stroke-dasharray="5 5"/>
+      <text x="575" y="650" class="lbl" fill="#0e7490" text-anchor="middle">Проекція нижнього сектора (протилежно ручкам) — всередині підкладки тут вшивається кишеня під HDPE 108 × 14 см</text>
+
+      <!-- Edge labels -->
+      <text x="26" y="425" class="lbl-bold" transform="rotate(-90, 26, 425)" text-anchor="middle" fill="#0369a1">КРАЙ ДНА (82.0 см)</text>
+      <text x="1124" y="425" class="lbl-bold" transform="rotate(90, 1124, 425)" text-anchor="middle" fill="#b45309">КРАЙ КРИШКИ: 66 см БЛИСКАВКА №10 + 16 см ШАРНІР</text>
+      <text x="575" y="828" class="lbl-sm" text-anchor="middle">Нижня кромка зшивання поздовжнього шва тубуса (розташувати по центру нижньої грані)</text>
+    </g>
+
+    <!-- DETAIL 3: BOTTOM CAP Ø29 cm (cut) / Ø26 cm (seam) -->
+    <g transform="translate(1315, 165)">
+      <circle cx="0" cy="0" r="145" class="cut-outer"/>
+      <circle cx="0" cy="0" r="130" class="seam"/>
+      <rect x="-85" y="-60" width="170" height="36" class="mark-strap"/>
+      <circle cx="-64" cy="-64" r="9" fill="#334155"/>
+      <circle cx="64" cy="-64" r="9" fill="#334155"/>
+      <circle cx="-64" cy="64" r="9" fill="#334155"/>
+      <circle cx="64" cy="64" r="9" fill="#334155"/>
+      <text x="0" y="6" class="lbl-bold" text-anchor="middle">ДЕТ. 3. ДНО (1 шт.)</text>
+      <text x="0" y="25" class="dim" text-anchor="middle">Ø29.0 см (шов Ø26.0)</text>
+      <text x="0" y="43" class="lbl-sm" text-anchor="middle">+ торцева ручка + 4 ніжки</text>
+    </g>
+
+    <!-- DETAIL 4: TOP LID Ø29 cm (cut) / Ø26 cm (seam) -->
+    <g transform="translate(1315, 475)">
+      <circle cx="0" cy="0" r="145" class="cut-outer"/>
+      <circle cx="0" cy="0" r="130" class="seam"/>
+      <path d="M -73 108 A 130 130 0 0 0 73 108" fill="none" stroke="#d97706" stroke-width="5"/>
+      <text x="0" y="-10" class="lbl-bold" text-anchor="middle">ДЕТ. 4. КРИШКА (1 шт.)</text>
+      <text x="0" y="10" class="dim" text-anchor="middle">Ø29.0 см (шов Ø26.0)</text>
+      <text x="0" y="28" class="lbl-sm" text-anchor="middle">Блискавка №10 (290° = 66 см)</text>
+      <text x="0" y="96" class="dim-warn" text-anchor="middle">Шарнір 16 см</text>
+    </g>
+
+    <!-- DETAIL 5: HINGE BRIDGE 19 x 5 cm (x2) -->
+    <g transform="translate(1170, 650)">
+      <rect x="0" y="0" width="190" height="50" class="cut-outer"/>
+      <rect x="15" y="15" width="160" height="20" class="seam"/>
+      <text x="95" y="30" class="lbl-sm" text-anchor="middle">ДЕТ. 5. Шарнір (1) 19×5 см</text>
+    </g>
+    <g transform="translate(1170, 718)">
+      <rect x="0" y="0" width="190" height="50" class="cut-outer"/>
+      <rect x="15" y="15" width="160" height="20" class="seam"/>
+      <text x="95" y="30" class="lbl-sm" text-anchor="middle">ДЕТ. 5. Шарнір (2) 19×5 см</text>
+    </g>
+
+    <!-- DETAIL 7a: POCKET FRONT 47 x 19 cm, R2.5 -->
+    <g transform="translate(0, 880)">
+      <rect x="0" y="0" width="470" height="190" rx="30" class="cut-outer"/>
+      <rect x="15" y="15" width="440" height="160" rx="25" class="seam"/>
+      <text x="235" y="88" class="lbl-bold" text-anchor="middle">ДЕТ. 7а. КИШЕНЯ — ПЕРЕДНЯ СТІНКА (1 шт.)</text>
+      <text x="235" y="110" class="dim" text-anchor="middle">47.0 × 19.0 см (готова 44 × 16 см, кути R2.5 см)</text>
+    </g>
+
+    <!-- DETAIL 7b: POCKET TOP ZIPPER GUSSET 61 x 4.5 cm (x2) -->
+    <g transform="translate(490, 880)">
+      <rect x="0" y="0" width="610" height="45" class="cut-outer"/>
+      <rect x="15" y="12" width="580" height="21" class="seam"/>
+      <text x="305" y="27" class="lbl-sm" text-anchor="middle">ДЕТ. 7б. Верхній ботаник кишені під блискавку №8 — 61.0 × 4.5 см (смуга 1)</text>
+    </g>
+    <g transform="translate(490, 940)">
+      <rect x="0" y="0" width="610" height="45" class="cut-outer"/>
+      <rect x="15" y="12" width="580" height="21" class="seam"/>
+      <text x="305" y="27" class="lbl-sm" text-anchor="middle">ДЕТ. 7б. Верхній ботаник кишені під блискавку №8 — 61.0 × 4.5 см (смуга 2)</text>
+    </g>
+
+    <!-- DETAIL 7c: POCKET BOTTOM GUSSET 61 x 9 cm (x1) -->
+    <g transform="translate(490, 1000)">
+      <rect x="0" y="0" width="610" height="90" class="cut-outer"/>
+      <rect x="15" y="15" width="580" height="60" class="seam"/>
+      <text x="305" y="43" class="lbl-bold" text-anchor="middle">ДЕТ. 7в. НИЖНІЙ БОТАНИК КИШЕНІ (1 шт.)</text>
+      <text x="305" y="64" class="dim" text-anchor="middle">61.0 × 9.0 см (готовий: 58.0 × 6.0 см · периметр 58+58 = 116 см)</text>
+    </g>
+
+    <!-- DETAIL 8: VELCRO HANDLE WRAP 14 x 13 cm -->
+    <g transform="translate(1120, 880)">
+      <rect x="0" y="0" width="140" height="130" class="cut-outer"/>
+      <rect x="12" y="12" width="116" height="106" class="seam"/>
+      <text x="70" y="56" class="lbl-bold" text-anchor="middle">ДЕТ. 8</text>
+      <text x="70" y="74" class="lbl-sm" text-anchor="middle">Накладка ручок</text>
+      <text x="70" y="92" class="dim" text-anchor="middle">14 × 13 см</text>
+    </g>
+
+    <!-- DETAIL 9: SHOULDER PAD 28 x 9 cm (x2) -->
+    <g transform="translate(1120, 1030)">
+      <rect x="0" y="0" width="280" height="90" rx="18" class="cut-outer"/>
+      <rect x="12" y="12" width="256" height="66" rx="12" class="seam"/>
+      <text x="140" y="42" class="lbl-bold" text-anchor="middle">ДЕТ. 9. Наплічник (верх)</text>
+      <text x="140" y="62" class="dim" text-anchor="middle">28.0 × 9.0 см</text>
+    </g>
+    <g transform="translate(1120, 1140)">
+      <rect x="0" y="0" width="280" height="90" rx="18" class="cut-outer"/>
+      <rect x="12" y="12" width="256" height="66" rx="12" class="seam"/>
+      <text x="140" y="42" class="lbl-bold" text-anchor="middle">ДЕТ. 9. Наплічник (низ)</text>
+      <text x="140" y="62" class="dim" text-anchor="middle">28.0 × 9.0 см (+ піна 25×6.5)</text>
+    </g>
+
+    <!-- WEBBING SUMMARY -->
+    <g transform="translate(0, 1110)">
+      <rect x="0" y="0" width="1080" height="130" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="20" y="28" class="lbl-bold">РОЗКРІЙ СТРОПИ 40 мм (щільний нейлон / поліпропілен, загальний метраж 6.5 м):</text>
+      <text x="20" y="52" class="lbl">• Кругові силові бандажі А і Б: 2 × 86 см (172 см) — повний обхват корпуса + 4 см перехльост знизу.</text>
+      <text x="20" y="74" class="lbl">• Поздовжні ручки: 2 × 110 см (220 см) — дуга між стропами А і Б + конвертне посилення по 18 см з країв.</text>
+      <text x="20" y="96" class="lbl">• Знімний плечовий ремінь: 1 × 150 см + 2 петлі під D-кільця по 14 см (28 см) + Торцева ручка дна: 1 × 34 см.</text>
+      <text x="20" y="118" class="lbl-sm">• Окантовочна стрічка (тасьма 25–30 мм) для обробки внутрішніх кругових швів: 3.5 м.</text>
+    </g>
+  </g>
+</svg>

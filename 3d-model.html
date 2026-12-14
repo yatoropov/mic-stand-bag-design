@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D-Ескіз: Сумка-тубус для 3 мікрофонних стійок-журавлів</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --panel: rgba(20, 25, 34, 0.92);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #eef2f7;
+      --muted: #98a4b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 30% 20%, #1d2533 0%, #0d1117 70%);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .hud-header {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 14px 18px;
+      max-width: 370px;
+      z-index: 10;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .hud-header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-bottom: 4px;
+    }
+    .hud-header p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .specs-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .badge.blue {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--blue);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+    .controls-panel {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 270px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 14px;
+      z-index: 10;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-size: 13px;
+      user-select: none;
+    }
+    .toggle-row:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border);
+    }
+    .toggle-row input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    button.cam-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    button.cam-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+    }
+    .slider-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    .legend {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 10px 14px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .hint {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: rgba(15, 19, 26, 0.72);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <div class="hud-header">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+      <a href="index.html" style="font-size:12px; font-weight:600; color:#f59e0b; text-decoration:none; padding:3px 9px; border-radius:7px; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.32);">← Викройка та інструкція</a>
+    </div>
+    <h1>Тубус для 3 стійок-журавлів — 3D-ескіз</h1>
+    <p>Класичний тубус із завантаженням з торця, внутрішнім Y-розділювачем на 3 відсіки, піною 8 мм, жорстким дном і зовнішньою кишенею.</p>
+    <div class="specs-badges">
+      <span class="badge">Зовні: 112 × Ø26 см</span>
+      <span class="badge blue">Всередині: 110 × Ø24.5 см</span>
+      <span class="badge">Кишеня: 44 × 16 × 6 см</span>
+    </div>
+  </div>
+
+  <div class="controls-panel">
+    <div>
+      <div class="section-title">Анімація та огляд</div>
+      <div class="slider-wrap">
+        <label for="lidSlider">Відкриття кришки: <strong id="lidVal">115°</strong></label>
+        <input type="range" id="lidSlider" min="0" max="155" value="115" />
+      </div>
+      <div class="slider-wrap" style="margin-top:8px;">
+        <label for="standsSlider">Висування стійок: <strong id="standsVal">28 см</strong></label>
+        <input type="range" id="standsSlider" min="0" max="55" value="28" />
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Шари конструкції</div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label class="toggle-row">
+          <span>Напівпрозорий корпус (X-Ray)</span>
+          <input type="checkbox" id="toggleXray" checked />
+        </label>
+        <label class="toggle-row">
+          <span>3 мікрофонні стійки</span>
+          <input type="checkbox" id="toggleStands" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Y-розділювач (3 відсіки)</span>
+          <input type="checkbox" id="toggleDivider" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Плечовий ремінь</span>
+          <input type="checkbox" id="toggleStrap" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Розмірна сітка (см)</span>
+          <input type="checkbox" id="toggleGrid" checked />
+        </label>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Ракурси камери</div>
+      <div class="btn-grid">
+        <button class="cam-btn" data-view="iso">3/4 Загальний</button>
+        <button class="cam-btn" data-view="topOpen">Торець (вхід)</button>
+        <button class="cam-btn" data-view="bottom">Дно + ручка</button>
+        <button class="cam-btn" data-view="side">Збоку (кишеня)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="swatch" style="background:#262c36"></span>Oxford 1680D</div>
+    <div class="legend-item"><span class="swatch" style="background:#94a3b8"></span>Піна 8–10 мм</div>
+    <div class="legend-item"><span class="swatch" style="background:#38bdf8"></span>HDPE-пластик (дно + ребро)</div>
+    <div class="legend-item"><span class="swatch" style="background:#f59e0b"></span>Y-розділювач (3 відсіки)</div>
+    <div class="legend-item"><span class="swatch" style="background:#111418"></span>Стропа 40 мм / блискавка №10</div>
+  </div>
+
+  <div class="hint">ЛКМ — обертати · ПКМ — панорама · Колесо — зум</div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // Scale: 1 Three.js unit = 10 cm (so 112 cm = 11.2 units)
+    const CM = 0.1;
+    const L = 112 * CM;       // outer length 112 cm
+    const R_OUT = 13.0 * CM;  // outer radius 13 cm (Ø26 cm)
+    const R_FOAM = 12.4 * CM; // mid foam radius
+    const R_IN = 12.1 * CM;   // inner radius (~Ø24.2 cm)
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 200);
+    camera.position.set(11.5, 6.2, 11.8);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0.4, 1.3, 0);
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.75));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    keyLight.position.set(10, 14, 10);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.7);
+    fillLight.position.set(-12, 6, -8);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xfde68a, 0.45);
+    rimLight.position.set(0, -4, -10);
+    scene.add(rimLight);
+
+    // Floor grid (10 cm squares)
+    const gridGroup = new THREE.Group();
+    const grid = new THREE.GridHelper(22, 22, 0x334155, 0x1e293b);
+    gridGroup.add(grid);
+    scene.add(gridGroup);
+
+    // Subtle ground shadow receiver
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(30, 30),
+      new THREE.ShadowMaterial({ opacity: 0.35 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // Materials
+    const outerMat = new THREE.MeshStandardMaterial({
+      color: 0x242a34,
+      roughness: 0.78,
+      metalness: 0.08,
+      transparent: true,
+      opacity: 0.42,
+      side: THREE.DoubleSide
+    });
+    const solidOuterMat = new THREE.MeshStandardMaterial({
+      color: 0x242a34,
+      roughness: 0.75,
+      metalness: 0.08,
+      side: THREE.DoubleSide
+    });
+    const foamMat = new THREE.MeshStandardMaterial({
+      color: 0x94a3b8,
+      roughness: 0.9,
+      transparent: true,
+      opacity: 0.32,
+      side: THREE.DoubleSide
+    });
+    const hdpeMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      roughness: 0.35,
+      metalness: 0.15,
+      side: THREE.DoubleSide
+    });
+    const dividerMat = new THREE.MeshStandardMaterial({
+      color: 0xd97706,
+      roughness: 0.65,
+      metalness: 0.05,
+      side: THREE.DoubleSide
+    });
+    const webbingMat = new THREE.MeshStandardMaterial({
+      color: 0x111318,
+      roughness: 0.85,
+      metalness: 0.05
+    });
+    const metalMat = new THREE.MeshStandardMaterial({
+      color: 0x64748b,
+      roughness: 0.3,
+      metalness: 0.85
+    });
+    const zipperMat = new THREE.MeshStandardMaterial({
+      color: 0xf59e0b,
+      roughness: 0.45,
+      metalness: 0.4
+    });
+    const standMetalMat = new THREE.MeshStandardMaterial({
+      color: 0x1e242c,
+      roughness: 0.35,
+      metalness: 0.7
+    });
+    const standClutchMat = new THREE.MeshStandardMaterial({
+      color: 0x334155,
+      roughness: 0.55,
+      metalness: 0.25
+    });
+
+    // Main bag assembly (oriented along X axis: -L/2 = bottom cap, +L/2 = top zippered lid)
+    const bagGroup = new THREE.Group();
+    bagGroup.position.y = R_OUT + 0.08; // sits on floor + feet
+    scene.add(bagGroup);
+
+    // 1. Outer Shell Cylinder (open ends)
+    const shellGeo = new THREE.CylinderGeometry(R_OUT, R_OUT, L, 48, 1, true);
+    shellGeo.rotateZ(-Math.PI / 2);
+    const shellMesh = new THREE.Mesh(shellGeo, outerMat);
+    shellMesh.castShadow = true;
+    bagGroup.add(shellMesh);
+
+    // 2. 8mm Wall Foam Cylinder
+    const foamGeo = new THREE.CylinderGeometry(R_FOAM, R_FOAM, L - 2 * CM, 40, 1, true);
+    foamGeo.rotateZ(-Math.PI / 2);
+    const foamMesh = new THREE.Mesh(foamGeo, foamMat);
+    bagGroup.add(foamMesh);
+
+    // 3. Rigid HDPE Bottom Disc (Ø24 cm, 3 mm thick) + Bottom End Cap
+    const bottomCapGroup = new THREE.Group();
+    bottomCapGroup.position.x = -L / 2;
+    bagGroup.add(bottomCapGroup);
+
+    const bottomOuter = new THREE.Mesh(
+      new THREE.CylinderGeometry(R_OUT, R_OUT, 1.2 * CM, 48),
+      solidOuterMat
+    );
+    bottomOuter.rotation.z = Math.PI / 2;
+    bottomCapGroup.add(bottomOuter);
+
+    const hdpeDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(12.0 * CM, 12.0 * CM, 0.35 * CM, 40),
+      hdpeMat
+    );
+    hdpeDisc.rotation.z = Math.PI / 2;
+    hdpeDisc.position.x = 0.8 * CM;
+    bottomCapGroup.add(hdpeDisc);
+
+    // 4 Rubber pyramid feet on bottom cap
+    const footGeo = new THREE.CylinderGeometry(0.6 * CM, 1.1 * CM, 0.9 * CM, 8);
+    footGeo.rotateZ(Math.PI / 2);
+    for (let i = 0; i < 4; i++) {
+      const ang = (i * Math.PI) / 2 + Math.PI / 4;
+      const foot = new THREE.Mesh(footGeo, webbingMat);
+      foot.position.set(-0.9 * CM, Math.sin(ang) * 8.5 * CM, Math.cos(ang) * 8.5 * CM);
+      bottomCapGroup.add(foot);
+    }
+
+    // Bottom end-cap grab handle (for pulling out of car trunk)
+    const grabCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.6 * CM, 5.5 * CM, -7.5 * CM),
+      new THREE.Vector3(-2.8 * CM, 5.5 * CM, -3.5 * CM),
+      new THREE.Vector3(-3.0 * CM, 5.5 * CM, 0),
+      new THREE.Vector3(-2.8 * CM, 5.5 * CM, 3.5 * CM),
+      new THREE.Vector3(-0.6 * CM, 5.5 * CM, 7.5 * CM)
+    ]);
+    const grabHandle = new THREE.Mesh(
+      new THREE.TubeGeometry(grabCurve, 24, 0.38 * CM, 8, false),
+      webbingMat
+    );
+    bottomCapGroup.add(grabHandle);
+
+    // 4. Longitudinal HDPE bottom stiffener strip (108 x 14 cm) curved slightly along bottom inner wall
+    const stiffenerArc = (14 / 12.2); // radians
+    const stiffenerGeo = new THREE.CylinderGeometry(
+      R_IN - 0.1 * CM, R_IN - 0.1 * CM, 108 * CM, 16, 1, true,
+      Math.PI - stiffenerArc / 2, stiffenerArc
+    );
+    stiffenerGeo.rotateZ(-Math.PI / 2);
+    // Rotate around X so arc is at the very bottom (-Y)
+    const stiffenerMesh = new THREE.Mesh(stiffenerGeo, hdpeMat);
+    stiffenerMesh.rotation.x = Math.PI / 2;
+    bagGroup.add(stiffenerMesh);
+
+    // 5. Internal Y-shaped 3-compartment divider (3 wings at 120° angles, 106 cm long)
+    const dividerGroup = new THREE.Group();
+    const wingLen = 106 * CM;
+    const wingW = 11.8 * CM;
+    const wingGeo = new THREE.BoxGeometry(wingLen, wingW, 0.45 * CM);
+    for (let i = 0; i < 3; i++) {
+      const ang = (i * 2 * Math.PI) / 3 + Math.PI / 6;
+      const wingHolder = new THREE.Group();
+      wingHolder.rotation.x = ang;
+      const wing = new THREE.Mesh(wingGeo, dividerMat);
+      wing.position.set(-1.5 * CM, wingW / 2, 0);
+      wingHolder.add(wing);
+      dividerGroup.add(wingHolder);
+    }
+    bagGroup.add(dividerGroup);
+
+    // 6. Top Zippered Lid (hinged at bottom-back rim, opens 0..155°)
+    // Zipper ring around top opening (290° arc)
+    const zipRingGeo = new THREE.TorusGeometry(R_OUT + 0.15 * CM, 0.25 * CM, 10, 48, Math.PI * 1.62);
+    zipRingGeo.rotateY(Math.PI / 2);
+    const zipRing = new THREE.Mesh(zipRingGeo, zipperMat);
+    zipRing.position.x = L / 2;
+    zipRing.rotation.x = -Math.PI * 0.31;
+    bagGroup.add(zipRing);
+
+    const lidPivot = new THREE.Group();
+    // Hinge located at the bottom edge of the top rim so lid flips down/open clearly
+    lidPivot.position.set(L / 2, -R_OUT, 0);
+    bagGroup.add(lidPivot);
+
+    const lidMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(R_OUT, R_OUT, 1.4 * CM, 48),
+      solidOuterMat
+    );
+    lidMesh.rotation.z = Math.PI / 2;
+    lidMesh.position.set(0.7 * CM, R_OUT, 0);
+    lidPivot.add(lidMesh);
+
+    const lidFoam = new THREE.Mesh(
+      new THREE.CylinderGeometry(12.2 * CM, 12.2 * CM, 0.5 * CM, 40),
+      foamMat
+    );
+    lidFoam.rotation.z = Math.PI / 2;
+    lidFoam.position.set(0.15 * CM, R_OUT, 0);
+    lidPivot.add(lidFoam);
+
+    // 7. Two Structural Wrap-Around 40mm Webbing Rings (at 30 cm & 82 cm from bottom = -26 cm and +26 cm from center)
+    const strapPositions = [-26 * CM, 26 * CM];
+    strapPositions.forEach((sx) => {
+      const bandGeo = new THREE.CylinderGeometry(R_OUT + 0.18 * CM, R_OUT + 0.18 * CM, 4.0 * CM, 48, 1, true);
+      bandGeo.rotateZ(-Math.PI / 2);
+      const band = new THREE.Mesh(bandGeo, webbingMat);
+      band.position.x = sx;
+      bagGroup.add(band);
+
+      // Metal D-rings mounted on the upper-back side of each wrap-around strap
+      const dring = new THREE.Mesh(new THREE.TorusGeometry(1.6 * CM, 0.24 * CM, 10, 24), metalMat);
+      dring.position.set(sx, R_OUT + 0.8 * CM, -4.2 * CM);
+      dring.rotation.y = Math.PI / 2;
+      bagGroup.add(dring);
+    });
+
+    // 8. Two Longitudinal Carry Handles + Padded Velcro Grip
+    [-3.2 * CM, 3.2 * CM].forEach((hz) => {
+      const handleCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-26 * CM, R_OUT + 0.1 * CM, hz),
+        new THREE.Vector3(-16 * CM, R_OUT + 8.5 * CM, hz * 0.45),
+        new THREE.Vector3(0, R_OUT + 11.5 * CM, hz * 0.18),
+        new THREE.Vector3(16 * CM, R_OUT + 8.5 * CM, hz * 0.45),
+        new THREE.Vector3(26 * CM, R_OUT + 0.1 * CM, hz)
+      ]);
+      const handle = new THREE.Mesh(
+        new THREE.TubeGeometry(handleCurve, 32, 0.42 * CM, 8, false),
+        webbingMat
+      );
+      bagGroup.add(handle);
+    });
+
+    // Padded Velcro handle wrap
+    const gripWrap = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.35 * CM, 1.35 * CM, 13.5 * CM, 16),
+      solidOuterMat
+    );
+    gripWrap.rotation.z = Math.PI / 2;
+    gripWrap.position.set(0, R_OUT + 11.4 * CM, 0);
+    bagGroup.add(gripWrap);
+
+    // 9. Detachable Shoulder Strap with Padded Shoulder Pad
+    const strapGroup = new THREE.Group();
+    const shoulderCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-26 * CM, R_OUT + 1.2 * CM, -4.2 * CM),
+      new THREE.Vector3(-20 * CM, R_OUT + 15 * CM, -13 * CM),
+      new THREE.Vector3(0, R_OUT + 22 * CM, -17 * CM),
+      new THREE.Vector3(20 * CM, R_OUT + 15 * CM, -13 * CM),
+      new THREE.Vector3(26 * CM, R_OUT + 1.2 * CM, -4.2 * CM)
+    ]);
+    const shoulderStrap = new THREE.Mesh(
+      new THREE.TubeGeometry(shoulderCurve, 40, 0.38 * CM, 8, false),
+      webbingMat
+    );
+    strapGroup.add(shoulderStrap);
+
+    // Shoulder pad
+    const padGeo = new THREE.BoxGeometry(26 * CM, 1.4 * CM, 6.5 * CM);
+    const padMesh = new THREE.Mesh(padGeo, solidOuterMat);
+    padMesh.position.set(0, R_OUT + 21.8 * CM, -16.8 * CM);
+    padMesh.rotation.x = 0.45;
+    strapGroup.add(padMesh);
+    bagGroup.add(strapGroup);
+
+    // 10. External 3D Gusseted Accessory Pocket (44 x 16 x 6 cm) between the two webbing straps
+    const pocketGroup = new THREE.Group();
+    pocketGroup.position.set(0, 1.0 * CM, R_OUT + 2.7 * CM);
+    const pocketBox = new THREE.Mesh(
+      new THREE.BoxGeometry(44 * CM, 15.5 * CM, 6.0 * CM),
+      solidOuterMat
+    );
+    pocketBox.castShadow = true;
+    pocketGroup.add(pocketBox);
+
+    // Pocket top zipper line
+    const pocketZip = new THREE.Mesh(
+      new THREE.BoxGeometry(44.2 * CM, 0.7 * CM, 0.8 * CM),
+      zipperMat
+    );
+    pocketZip.position.set(0, 7.6 * CM, 0);
+    pocketGroup.add(pocketZip);
+    bagGroup.add(pocketGroup);
+
+    // 11. Three Folded Tripod Boom Microphone Stands inside the 3 Y-divider sectors
+    const standsGroup = new THREE.Group();
+    bagGroup.add(standsGroup);
+
+    function createBoomStand() {
+      const g = new THREE.Group();
+      // Main shaft (98 cm)
+      const shaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.1 * CM, 1.3 * CM, 96 * CM, 16),
+        standMetalMat
+      );
+      shaft.rotation.z = Math.PI / 2;
+      g.add(shaft);
+
+      // Boom arm folded parallel along shaft (75 cm)
+      const boom = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.75 * CM, 0.75 * CM, 74 * CM, 12),
+        standMetalMat
+      );
+      boom.rotation.z = Math.PI / 2;
+      boom.position.set(8 * CM, 1.9 * CM, 0);
+      g.add(boom);
+
+      // Boom swivel clutch + T-bar knob ("баранчик")
+      const clutch = new THREE.Mesh(new THREE.BoxGeometry(5.5 * CM, 4.2 * CM, 3.2 * CM), standClutchMat);
+      clutch.position.set(44 * CM, 1.2 * CM, 0);
+      g.add(clutch);
+
+      // Tripod base hub + 3 folded legs near bottom end
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(2.6 * CM, 2.6 * CM, 5.5 * CM, 16), standClutchMat);
+      hub.rotation.z = Math.PI / 2;
+      hub.position.set(-42 * CM, 0, 0);
+      g.add(hub);
+
+      for (let k = 0; k < 3; k++) {
+        const la = (k * 2 * Math.PI) / 3;
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.7 * CM, 0.7 * CM, 34 * CM, 10), standMetalMat);
+        leg.rotation.z = Math.PI / 2;
+        leg.position.set(-28 * CM, Math.sin(la) * 2.2 * CM, Math.cos(la) * 2.2 * CM);
+        g.add(leg);
+      }
+      return g;
+    }
+
+    // Place 3 stands in the centers of the 3 sectors (120° apart, offset radius ~6.2 cm)
+    for (let i = 0; i < 3; i++) {
+      const sectorAngle = (i * 2 * Math.PI) / 3 + Math.PI / 2;
+      const st = createBoomStand();
+      st.position.set(0, Math.sin(sectorAngle) * 6.0 * CM, Math.cos(sectorAngle) * 6.0 * CM);
+      st.rotation.x = sectorAngle;
+      standsGroup.add(st);
+    }
+
+    // UI Controls
+    const lidSlider = document.getElementById('lidSlider');
+    const lidVal = document.getElementById('lidVal');
+    const standsSlider = document.getElementById('standsSlider');
+    const standsVal = document.getElementById('standsVal');
+
+    function updateAnimations() {
+      const deg = Number(lidSlider.value);
+      lidVal.textContent = deg + '°';
+      lidPivot.rotation.z = -THREE.MathUtils.degToRad(deg);
+
+      const slideCm = Number(standsSlider.value);
+      standsVal.textContent = slideCm + ' см';
+      standsGroup.position.x = (-2 * CM) + slideCm * CM;
+    }
+    lidSlider.addEventListener('input', updateAnimations);
+    standsSlider.addEventListener('input', updateAnimations);
+    updateAnimations();
+
+    document.getElementById('toggleXray').addEventListener('change', (e) => {
+      const xray = e.target.checked;
+      outerMat.opacity = xray ? 0.42 : 1.0;
+      outerMat.transparent = xray;
+      outerMat.needsUpdate = true;
+      foamMesh.visible = xray;
+    });
+    document.getElementById('toggleStands').addEventListener('change', (e) => {
+      standsGroup.visible = e.target.checked;
+    });
+    document.getElementById('toggleDivider').addEventListener('change', (e) => {
+      dividerGroup.visible = e.target.checked;
+    });
+    document.getElementById('toggleStrap').addEventListener('change', (e) => {
+      strapGroup.visible = e.target.checked;
+    });
+    document.getElementById('toggleGrid').addEventListener('change', (e) => {
+      gridGroup.visible = e.target.checked;
+    });
+
+    // Camera Presets
+    const views = {
+      iso:     { pos: [11.5, 6.2, 11.8], target: [0.4, 1.3, 0] },
+      topOpen: { pos: [13.2, 3.6, 4.8],  target: [4.5, 1.3, 0] },
+      bottom:  { pos: [-12.5, 3.2, 5.5], target: [-4.5, 1.3, 0] },
+      side:    { pos: [0, 2.2, 14.5],    target: [0, 1.3, 0] }
+    };
+    document.querySelectorAll('.cam-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const v = views[btn.dataset.view];
+        camera.position.set(...v.pos);
+        controls.target.set(...v.target);
+        controls.update();
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

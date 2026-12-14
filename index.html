@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Проєкт і викройка: Сумка-тубус для 3 мікрофонних стійок-журавлів</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #d97706;
+      --blue: #0284c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+    }
+    .topbar h1 { margin: 0; font-size: 18px; }
+    .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.18); }
+    .btn-primary {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #f59e0b;
+    }
+    .btn-primary:hover { background: #fbbf24; }
+    .container {
+      max-width: 1360px;
+      margin: 24px auto;
+      padding: 0 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      color: var(--ink);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi .v { font-size: 18px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .renders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+    }
+    .render-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .render-box img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .render-box figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    .svg-frame {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+    }
+    .svg-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    tr:hover td { background: #f8fafc; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .tag-out { background: #e2e8f0; color: #0f172a; }
+    .tag-lin { background: #dbeafe; color: #1e40af; }
+    .tag-foam { background: #fef3c7; color: #92400e; }
+    .tag-hdpe { background: #cffafe; color: #0e7490; }
+    .steps-list {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 14px;
+    }
+    .steps-list li {
+      counter-increment: step;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px 14px 48px;
+      position: relative;
+      font-size: 13.5px;
+    }
+    .steps-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0f172a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .steps-list strong { display: block; margin-bottom: 4px; color: var(--ink); }
+    @media print {
+      .topbar { display: none; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: none; padding: 8px 0; page-break-inside: avoid; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Тубус для 3 мікрофонних стійок-журавлів — 3D-ескіз та викройка</h1>
+    <div class="topbar-actions">
+      <a class="btn btn-primary" href="3d-model.html" target="_blank">Відкрити інтерактивну 3D-модель</a>
+      <a class="btn" href="vykroika-list1-tkanina.svg" target="_blank">SVG Лист 1 (Зовнішня)</a>
+      <a class="btn" href="vykroika-list2-vnutrishni.svg" target="_blank">SVG Лист 2 (Внутрішні)</a>
+      <button class="btn" onclick="window.print()">Друкувати / Зберегти в PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- OVERVIEW & 3D SKETCHES -->
+    <section class="card">
+      <h2>1. 3D-ескізи та основні параметри конструкції</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k">Внутрішній розмір</div><div class="v">110 × Ø24.5 см</div></div>
+        <div class="kpi"><div class="k">Зовнішній розмір</div><div class="v">112 × Ø26.0 см</div></div>
+        <div class="kpi"><div class="k">Зовнішня кишеня</div><div class="v">44 × 16 × 6 см</div></div>
+        <div class="kpi"><div class="k">Ущільнення + жорсткість</div><div class="v">Піна 8–10 мм + HDPE</div></div>
+        <div class="kpi"><div class="k">Макс. навантаження</div><div class="v">до 15 кг (3 стійки)</div></div>
+      </div>
+
+      <div class="renders-grid">
+        <figure class="render-box">
+          <img src="renders/3d_sketch_exterior.jpg" alt="3D-ескіз зовнішнього вигляду тубуса" />
+          <figcaption><strong>Зовнішній вигляд (3/4):</strong> кругові силові стропи 40 мм, ручки з м'якою накладкою на липучці, знімний плечовий ремінь на металевих D-кільцях, об'ємна кишеня між стропами, кришка на блискавці №10 з двома бігунками та торцева ручка на підсиленому дні з ніжками.</figcaption>
+        </figure>
+        <figure class="render-box">
+          <img src="renders/3d_sketch_cutaway.jpg" alt="3D-ескіз у розрізі з відкритою кришкою" />
+          <figcaption><strong>Внутрішня будова та розріз:</strong> відкидна кришка на шарнірі, Y-подібний м'який розділювач на 3 сектори по 120° (стійки не б'ються одна об одну), багатошарова стінка (Oxford + піна 8 мм + гладка підкладка) та жорстке торцеве дно з пластиковим диском HDPE.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SHEET 1 -->
+    <section class="card page-break">
+      <h2>2. Викройка — Лист 1: Зовнішня тканина (масштаб 1:10)</h2>
+      <div class="svg-frame">
+        <img src="vykroika-list1-tkanina.svg" alt="Викройка Лист 1 — Зовнішня тканина" />
+      </div>
+    </section>
+
+    <!-- SHEET 2 -->
+    <section class="card page-break">
+      <h2>3. Викройка — Лист 2: Підкладка, Y-розділювач, піна, пластик HDPE та переріз (1:10)</h2>
+      <div class="svg-frame">
+        <img src="vykroika-list2-vnutrishni.svg" alt="Викройка Лист 2 — Підкладка, піна, HDPE, переріз" />
+      </div>
+    </section>
+
+    <!-- CUT LIST TABLE -->
+    <section class="card page-break">
+      <h2>4. Повна таблиця деталей розкрою (усі розміри в см)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Назва деталі</th>
+            <th>Матеріал</th>
+            <th>К-сть</th>
+            <th>Розмір розкрою</th>
+            <th>Готовий розмір</th>
+            <th>Примітка</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td>Корпус зовнішній</td><td><span class="tag tag-out">Oxford 1680D / 600D</span></td><td>1</td><td><strong>115.0 × 85.0</strong></td><td>112.0 × 82.0</td><td>Припуск 1.5 см з усіх боків</td></tr>
+          <tr><td><strong>1а</strong></td><td>Підкладка корпуса</td><td><span class="tag tag-lin">Oxford 210D</span></td><td>1</td><td><strong>115.0 × 80.0</strong></td><td>112.0 × 77.0</td><td>Вужча на 5 см для посадки всередині піни</td></tr>
+          <tr><td><strong>1б</strong></td><td>Ущільнювач стінок</td><td><span class="tag tag-foam">Піна / ізолон 8 мм</span></td><td>1</td><td><strong>110.0 × 79.0</strong></td><td>110.0 × 79.0</td><td>Без припусків (не потрапляє в шви)</td></tr>
+          <tr><td><strong>2</strong></td><td>Поздовжнє ребро дна</td><td><span class="tag tag-hdpe">Пластик HDPE 2 мм</span></td><td>1</td><td><strong>108.0 × 14.0</strong></td><td>108.0 × 14.0</td><td>Кути скруглити R2 см (не дає провисати)</td></tr>
+          <tr><td><strong>2а</strong></td><td>Кишеня-рукав під пластик</td><td><span class="tag tag-lin">Oxford 210D</span></td><td>1</td><td><strong>110.0 × 17.0</strong></td><td>109.0 × 15.0</td><td>Вшивається на нижній сектор підкладки + велкро</td></tr>
+          <tr><td><strong>3</strong></td><td>Дно торцеве (зовні)</td><td><span class="tag tag-out">Oxford 1680D</span></td><td>1</td><td><strong>Ø 29.0</strong></td><td>Ø 26.0</td><td>З торцевою ручкою + 4 гумові ніжки</td></tr>
+          <tr><td><strong>3а</strong></td><td>Дно торцеве (підкладка)</td><td><span class="tag tag-lin">Oxford 210D</span></td><td>1</td><td><strong>Ø 27.5</strong></td><td>Ø 24.5</td><td>Припуск 1.5 см по колу</td></tr>
+          <tr><td><strong>3б</strong></td><td>Піна дна</td><td><span class="tag tag-foam">Піна 10 мм</span></td><td>1</td><td><strong>Ø 25.0</strong></td><td>Ø 25.0</td><td>Без припусків</td></tr>
+          <tr><td><strong>3в</strong></td><td>Жорсткий диск дна</td><td><span class="tag tag-hdpe">HDPE / ПВХ 2–3 мм</span></td><td>1</td><td><strong>Ø 24.0</strong></td><td>Ø 24.0</td><td>Без припусків, тримає удар ніжок стійок</td></tr>
+          <tr><td><strong>4</strong></td><td>Кришка торцева (зовні)</td><td><span class="tag tag-out">Oxford 1680D</span></td><td>1</td><td><strong>Ø 29.0</strong></td><td>Ø 26.0</td><td>290° блискавка №10 + 16 см шарнір</td></tr>
+          <tr><td><strong>4а</strong></td><td>Кришка торцева (підкладка)</td><td><span class="tag tag-lin">Oxford 210D</span></td><td>1</td><td><strong>Ø 27.5</strong></td><td>Ø 24.5</td><td>Припуск 1.5 см по колу</td></tr>
+          <tr><td><strong>4б</strong></td><td>Піна кришки</td><td><span class="tag tag-foam">Піна 8 мм</span></td><td>1</td><td><strong>Ø 25.0</strong></td><td>Ø 25.0</td><td>Без припусків</td></tr>
+          <tr><td><strong>5</strong></td><td>Планка-шарнір кришки</td><td><span class="tag tag-out">Oxford 1680D</span></td><td>2</td><td><strong>19.0 × 5.0</strong></td><td>16.0 × 2.0</td><td>Подвійна (вирівнює висоту під блискавку №10)</td></tr>
+          <tr><td><strong>6а</strong></td><td>Крила Y-розділювача</td><td><span class="tag tag-lin">Oxford 210D</span></td><td>3</td><td><strong>109.0 × 27.0</strong></td><td>106.0 × 12.0</td><td>Згинається навпіл вздовж довгої сторони</td></tr>
+          <tr><td><strong>6б</strong></td><td>Піна в Y-розділювач</td><td><span class="tag tag-foam">Піна 4 мм</span></td><td>3</td><td><strong>105.0 × 11.0</strong></td><td>105.0 × 11.0</td><td>Вставляється всередину кожного крила</td></tr>
+          <tr><td><strong>7а</strong></td><td>Кишеня — передня стінка</td><td><span class="tag tag-out">Oxford</span> + <span class="tag tag-lin">Підкл.</span></td><td>1+1</td><td><strong>47.0 × 19.0</strong></td><td>44.0 × 16.0</td><td>Кути R2.5 см (+ піна 4–5 мм 43×15 см)</td></tr>
+          <tr><td><strong>7б</strong></td><td>Кишеня — верхній ботаник</td><td><span class="tag tag-out">Oxford</span> + <span class="tag tag-lin">Підкл.</span></td><td>2+2</td><td><strong>61.0 × 4.5</strong></td><td>58.0 × 6.0 (з бл.)</td><td>Вшивається блискавка №8 (60 см)</td></tr>
+          <tr><td><strong>7в</strong></td><td>Кишеня — нижній ботаник</td><td><span class="tag tag-out">Oxford</span> + <span class="tag tag-lin">Підкл.</span></td><td>1+1</td><td><strong>61.0 × 9.0</strong></td><td>58.0 × 6.0</td><td>Зшивається кільцем із 7б (периметр 116 см)</td></tr>
+          <tr><td><strong>8</strong></td><td>Накладка на ручки</td><td><span class="tag tag-out">Oxford 1680D</span></td><td>1</td><td><strong>14.0 × 13.0</strong></td><td>11.5 × 10.5</td><td>+ піна 4 мм (11.5×10.5) + липучка 25 мм (12 см)</td></tr>
+          <tr><td><strong>9</strong></td><td>Наплічник</td><td><span class="tag tag-out">Oxford 1680D</span></td><td>2</td><td><strong>28.0 × 9.0</strong></td><td>25.5 × 6.5</td><td>+ піна 8 мм (25×6.5) + 2 шльовки зі стропи</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- STEP-BY-STEP SEWING GUIDE -->
+    <section class="card">
+      <h2>5. Покрокова технологія пошиття (оптимальна послідовність)</h2>
+      <ol class="steps-list">
+        <li><strong>Зберіть зовнішню кишеню (7а–7в) окремо</strong>Вшийте блискавку №8 між двома смугами 7б, з'єднайте кільцем із нижнім ботаником 7в, пришийте передню стінку 7а (з пінкою 4 мм) і підкладку. Обробіть внутрішній край кишені окантовкою.</li>
+        <li><strong>Пришийте все на ПЛОСКИЙ корпус (Деталь 1)</strong>Поки корпус не зшитий у трубу, пришийте: (а) готову кишеню на розмічену зону 44×16 см; (б) дві кругові стропи 40 мм (на відстані 30 см та 82 см від краю дна); (в) дві поздовжні ручки та петлі з D-кільцями конвертним швом («хрест-на-хрест») прямо через кругові стропи.</li>
+        <li><strong>Зберіть торцеве дно (Деталь 3)</strong>На зовнішній диск Ø29 см пришийте торцеву ручку (стропа 34 см) і закріпіть 4 гумові ніжки через шайби (можна проколоти й диск HDPE, щоб ніжки сиділи «намертво»). Зберіть сендвіч: зовнішній диск → піна 10 мм Ø25 → HDPE Ø24 → підкладка Ø27.5, скріпіть по припуску 1 см.</li>
+        <li><strong>Зберіть кришку (Деталь 4) та блискавку</strong>Складіть зовнішній диск Ø29, піну 8 мм Ø25 та підкладку Ø27.5, зафіксуйте по припуску. З'єднайте в єдине кільце довжиною 82 см блискавку №10 (робоча дуга 66 см) та подвійну планку-шарнір (16 см). Пришийте один край цього кільця до кришки.</li>
+        <li><strong>Зшийте підкладку + Y-розділювач (1а + 6а + 2а)</strong>Зшийте 3 крила Y-розділювача з піною 4 мм всередині, з'єднайте їх по центральній осі. На плоскій підкладці 1а пришийте крило №2 по лінії 27.2 см, крило №3 по лінії 52.8 см та кишеню-рукав 2а під поздовжній пластик. Зшийте підкладку в трубу, вклавши у шов край крила №1.</li>
+        <li><strong>Зшийте зовнішній корпус у трубу та вставте піну</strong>Зшийте Деталь 1 по поздовжньому краю в циліндр (шов опиниться знизу), підшивши перехльост кругових строп. Обгорніть підкладкову трубу листом піни 8 мм (110×79 см, стик склейте армованим скотчем) і вкладіть усередину зовнішнього корпуса.</li>
+        <li><strong>Вшийте дно та кришку + окантуйте шви</strong>Примітайте й пришийте зібране дно до лівого торця корпуса (сумістивши зовнішній шар і підкладку), а вільний край блискавки/шарніра кришки — до правого торця. Закрийте обидва кругові припуски всередині окантовочною тасьмою 25–30 мм (найпростіше робити на вивернутій навиворіт заготовці до вставляння пластику!).</li>
+        <li><strong>Фінальна збірка</strong>Виверніть тубус через відкриту кришку на лицьову сторону, вставте поздовжню пластикову смугу HDPE (108×14 см) у кишеню-рукав 2а та закрийте клапан на липучці. Прикріпіть накладку на ручки (8) і пристебніть знімний плечовий ремінь (9) на карабінах!</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

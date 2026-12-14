@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 2380" width="1760" height="2380">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .lbl-bold { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+      .lbl { font: 500 12.5px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .lbl-sm { font: 500 11px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .dim { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #0369a1; }
+      .dim-warn { font: 700 12px 'Segoe UI', Arial, sans-serif; fill: #b45309; }
+      .cut-lining { fill: #dbeafe; fill-opacity: 0.45; stroke: #1e40af; stroke-width: 2.2; }
+      .cut-foam { fill: #fef3c7; fill-opacity: 0.65; stroke: #b45309; stroke-width: 2.2; }
+      .cut-hdpe { fill: #cffafe; fill-opacity: 0.72; stroke: #0e7490; stroke-width: 2.2; }
+      .seam { fill: none; stroke: #0284c7; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .mark-divider { stroke: #d97706; stroke-width: 2.4; stroke-dasharray: 8 4; }
+      .fold-line { stroke: #7c3aed; stroke-width: 1.8; stroke-dasharray: 10 4 2 4; }
+      .sleeve { fill: #0e7490; fill-opacity: 0.1; stroke: #0e7490; stroke-width: 1.8; stroke-dasharray: 6 4; }
+    </style>
+    <pattern id="grid100b" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#e2e8f0" stroke-width="0.9"/>
+      <path d="M 50 0 L 50 100 M 0 50 L 100 50" fill="none" stroke="#f1f5f9" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="1760" height="2380" class="bg"/>
+
+  <!-- HEADER -->
+  <rect x="40" y="28" width="1680" height="104" rx="10" fill="#0f172a"/>
+  <text x="68" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">ЛИСТ 2. ПІДКЛАДКА, Y-РОЗДІЛЮВАЧ, ПІНА, ПЛАСТИК HDPE ТА ПЕРЕРІЗ ТУБУСА</text>
+  <text x="68" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#cbd5e1">Підкладка Oxford 210D (~2.30 м.п.) · Піна/ізолон 8 мм (1.2×1.2 м) + 4 мм (1.1×0.5 м) + 10 мм (0.3×0.3 м) · Пластик HDPE 2–3 мм</text>
+  <text x="68" y="117" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#38bdf8">Усі викройки деталей наведено в точному масштабі 1:10 (10 px = 1 см) · Переріз праворуч у масштабі 1:0.71 (збільшений для наочності)</text>
+
+  <!-- BACKGROUND GRID FOR PATTERN AREA -->
+  <rect x="40" y="152" width="1680" height="2190" fill="url(#grid100b)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- ====================================================================== -->
+  <!-- DETAIL 1a: LINING BODY 115 x 80 cm at (80, 190)                        -->
+  <!-- ====================================================================== -->
+  <g transform="translate(80, 190)">
+    <rect x="0" y="0" width="1150" height="800" class="cut-lining"/>
+    <rect x="15" y="15" width="1120" height="770" class="seam"/>
+
+    <!-- Y-Divider 3 stitch lines at 120° intervals across 77 cm finished width -->
+    <!-- Line 1: y = 15 (top seam edge) -->
+    <line x1="35" y1="15" x2="1095" y2="15" class="mark-divider"/>
+    <text x="575" y="34" class="dim-warn" text-anchor="middle">Лінія крила №1 (y = 1.5 см — вшивається прямо у поздовжній шов підкладки)</text>
+
+    <!-- Line 2: y = 15 + 257 = 272 -->
+    <line x1="35" y1="272" x2="1095" y2="272" class="mark-divider"/>
+    <text x="575" y="264" class="dim-warn" text-anchor="middle">Лінія пришивання крила №2 (y = 27.2 см від верхнього краю · крок 25.7 см)</text>
+
+    <!-- Line 3: y = 15 + 513 = 528 -->
+    <line x1="35" y1="528" x2="1095" y2="528" class="mark-divider"/>
+    <text x="575" y="520" class="dim-warn" text-anchor="middle">Лінія пришивання крила №3 (y = 52.8 см від верхнього краю · крок 25.7 см)</text>
+
+    <!-- Sleeve pocket 2a for longitudinal HDPE bottom stiffener (110 x 17 cm centered in bottom sector y=590..760) -->
+    <rect x="25" y="590" width="1100" height="170" class="sleeve"/>
+    <text x="575" y="666" class="lbl-bold" fill="#0e7490" text-anchor="middle">ДЕТ. 2а. КИШЕНЯ-РУКАВ ПІД ЖОРСТКУ ВСТАВКУ ДНА (110 × 17 см)</text>
+    <text x="575" y="688" class="lbl" fill="#0e7490" text-anchor="middle">Пришивається до підкладки з 3 боків; з боку кришки — клапан на липучці для вставляння пластику 108 × 14 см</text>
+
+    <!-- Main Label -->
+    <text x="575" y="385" class="lbl-bold" font-size="18" text-anchor="middle">ДЕТАЛЬ 1а. ПІДКЛАДКА КОРПУСА (Oxford 210D, 1 шт.)</text>
+    <text x="575" y="410" class="dim" font-size="15" text-anchor="middle">Розкрій: 115.0 × 80.0 см · Готова (по шву): 112.0 × 77.0 см</text>
+    <text x="575" y="432" class="lbl" text-anchor="middle">На 5 см вужча за зовнішній корпус, щоб підкладка лягла гладко всередині шару піни 8 мм без складок</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- DETAIL 6a: Y-DIVIDER WING (109 x 27 cm, x3) + 6b FOAM 4 mm at (80,1040)-->
+  <!-- ====================================================================== -->
+  <g transform="translate(80, 1040)">
+    <rect x="0" y="0" width="1090" height="270" class="cut-lining"/>
+    <rect x="15" y="15" width="1060" height="240" class="seam"/>
+    <!-- Center fold line -->
+    <line x1="0" y1="135" x2="1090" y2="135" class="fold-line"/>
+    <!-- 4 mm Foam insert inside lower half (105 x 11 cm) -->
+    <rect x="20" y="145" width="1050" height="110" class="cut-foam"/>
+
+    <text x="545" y="62" class="lbl-bold" font-size="16" text-anchor="middle">ДЕТАЛЬ 6а. КРИЛО Y-РОЗДІЛЮВАЧА (Oxford 210D — викроїти 3 шт.)</text>
+    <text x="545" y="86" class="dim" text-anchor="middle">Розкрій: 109.0 × 27.0 см (згинається вздовж навпіл → готове крило 106.0 × 12.0 см)</text>
+    <text x="545" y="128" class="lbl-sm" fill="#6d28d9" text-anchor="middle">── ЛІНІЯ ЗГИНУ (центральна вісь Y-розділювача: усі 3 крила зшиваються разом по згину) ──</text>
+    <text x="545" y="206" class="dim-warn" font-size="14" text-anchor="middle">ДЕТ. 6б. Піна/ізолон 4 мм всередину крила (3 шт.): 105.0 × 11.0 см (без припусків)</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- DETAIL 2: LONGITUDINAL HDPE BOTTOM STIFFENER (108 x 14 cm) at (80,1360)-->
+  <!-- ====================================================================== -->
+  <g transform="translate(80, 1360)">
+    <rect x="0" y="0" width="1080" height="140" rx="20" class="cut-hdpe"/>
+    <text x="540" y="62" class="lbl-bold" font-size="16" fill="#0e7490" text-anchor="middle">ДЕТАЛЬ 2. ПОЗДОВЖНЯ ЖОРСТКА ВСТАВКА ДНА (пластик HDPE / ПВХ 2 мм — 1 шт.)</text>
+    <text x="540" y="88" class="dim" text-anchor="middle">Точний розмір: 108.0 × 14.0 см · Обов'язково скруглити кути R2.0 см (щоб не протерти тканину!)</text>
+    <text x="540" y="110" class="lbl-sm" text-anchor="middle">Тримає геометрію тубуса при горизонтальному перенесенні (щоб сумка не провисала «бананом» під вагою 10 кг)</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- DETAIL 1b: WALL FOAM 8 mm (110 x 79 cm) at (80, 1545)                  -->
+  <!-- ====================================================================== -->
+  <g transform="translate(80, 1545)">
+    <rect x="0" y="0" width="1100" height="790" class="cut-foam"/>
+    <text x="550" y="375" class="lbl-bold" font-size="18" fill="#92400e" text-anchor="middle">ДЕТАЛЬ 1б. УЩІЛЬНЮВАЧ СТІНОК КОРПУСА (піна EVA / ізолон 8 мм — 1 шт.)</text>
+    <text x="550" y="402" class="dim-warn" font-size="15" text-anchor="middle">Точний розмір (БЕЗ припусків): 110.0 × 79.0 см</text>
+    <text x="550" y="428" class="lbl" text-anchor="middle">Коротший на 1 см з кожного торця, щоб не потрапляв у круговий шов дна і блискавки кришки.</text>
+    <text x="550" y="450" class="lbl" text-anchor="middle">Стик піни по довжині (79 см) склеїти армованим скотчем встик на середньому радіусі 12.6 см.</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- RIGHT COLUMN: CROSS-SECTION DIAGRAM (cx=1475, cy=455)                  -->
+  <!-- ====================================================================== -->
+  <g transform="translate(1255, 190)">
+    <rect x="0" y="0" width="435" height="585" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="217" y="30" class="lbl-bold" font-size="15" text-anchor="middle">ПОПЕРЕЧНИЙ ПЕРЕРІЗ ТУБУСА</text>
+    <text x="217" y="48" class="lbl-sm" text-anchor="middle">Упаковка 3 стійок Ø10 см у Y-розділювачі (Ø26 см зовні)</text>
+
+    <!-- Cross-section center at (195, 290), scale 1 cm = 12.5 px (r_out=13cm -> 162.5px) -->
+    <g transform="translate(190, 290)">
+      <!-- Outer shell Ø26 cm -->
+      <circle cx="0" cy="0" r="162.5" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+      <!-- Foam 8 mm layer (r=12.2..13 -> 152.5px) -->
+      <circle cx="0" cy="0" r="154" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+      <!-- Inner lining Ø24.4 cm -->
+      <circle cx="0" cy="0" r="144" fill="#f8fafc" stroke="#1e40af" stroke-width="1.6"/>
+
+      <!-- Longitudinal bottom HDPE stiffener arc at bottom -->
+      <path d="M -78 121 A 144 144 0 0 0 78 121" fill="none" stroke="#0891b2" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- Y-shaped 3-wing divider (120° apart: 30°, 150°, 270° in SVG coords -> -90° top? Let's put 1 wing straight DOWN? No, straight UP (-90°), +30°, +150° so 2 stands sit on top sides & 1 at bottom, or 1 wing DOWN (+90°), -30°, -150°!) -->
+      <!-- Wings at 90° (bottom), 210° (top-left), 330° (top-right) -->
+      <line x1="0" y1="0" x2="0" y2="142" stroke="#d97706" stroke-width="7" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="-123" y2="-71" stroke="#d97706" stroke-width="7" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="123" y2="-71" stroke="#d97706" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- 3 Folded Boom Mic Stands Ø10 cm (r = 62.5 px) placed at centers of the 3 sectors (radius ~76 px, angles -90°, +30°, +150°) -->
+      <!-- Stand 1 (Top: angle -90°, x=0, y=-78) -->
+      <circle cx="0" cy="-78" r="56" fill="#1e293b" fill-opacity="0.82" stroke="#0f172a" stroke-width="2"/>
+      <text x="0" y="-74" font-family="Segoe UI, Arial" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Стійка 1</text>
+      <text x="0" y="-60" font-family="Segoe UI, Arial" font-size="10" fill="#cbd5e1" text-anchor="middle">Ø9–10 см</text>
+
+      <!-- Stand 2 (Bottom-Right: angle +30°, x=+68, y=+39) -->
+      <circle cx="68" cy="39" r="56" fill="#1e293b" fill-opacity="0.82" stroke="#0f172a" stroke-width="2"/>
+      <text x="68" y="43" font-family="Segoe UI, Arial" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Стійка 2</text>
+      <text x="68" y="57" font-family="Segoe UI, Arial" font-size="10" fill="#cbd5e1" text-anchor="middle">Ø9–10 см</text>
+
+      <!-- Stand 3 (Bottom-Left: angle +150°, x=-68, y=+39) -->
+      <circle cx="-68" cy="39" r="56" fill="#1e293b" fill-opacity="0.82" stroke="#0f172a" stroke-width="2"/>
+      <text x="-68" y="43" font-family="Segoe UI, Arial" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Стійка 3</text>
+      <text x="-68" y="57" font-family="Segoe UI, Arial" font-size="10" fill="#cbd5e1" text-anchor="middle">Ø9–10 см</text>
+
+      <!-- External side pocket (6 cm deep = 75 px? Let's draw 60px deep x 180px tall on right) -->
+      <rect x="160" y="-85" width="58" height="170" rx="10" fill="#475569" fill-opacity="0.85" stroke="#0f172a" stroke-width="2"/>
+      <text x="189" y="0" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90, 189, 0)">Кишеня 16×6 см</text>
+
+      <!-- Top Handles symbol -->
+      <path d="M -38 -160 Q 0 -215 38 -160" fill="none" stroke="#0f172a" stroke-width="5"/>
+      <text x="0" y="-196" class="lbl-sm" text-anchor="middle">Ручки зверху</text>
+    </g>
+
+    <!-- Cross-section notes -->
+    <text x="20" y="486" class="lbl-sm">• Зовнішній діаметр: <tspan font-weight="700" fill="#0f172a">26.0 см</tspan> · Внутрішній: <tspan font-weight="700" fill="#0369a1">24.4 см</tspan></text>
+    <text x="20" y="506" class="lbl-sm">• Кожен 120°-сектор вміщує стійку до <tspan font-weight="700" fill="#0f172a">Ø10.5 см</tspan> із зазором</text>
+    <text x="20" y="526" class="lbl-sm">• Жовтий шар: <tspan font-weight="700" fill="#b45309">піна 8 мм</tspan> · Помаранчевий: <tspan font-weight="700" fill="#d97706">Y-розділювач (4 мм)</tspan></text>
+    <text x="20" y="546" class="lbl-sm">• Бірюзова дуга внизу: <tspan font-weight="700" fill="#0e7490">HDPE 2 мм (14×108 см)</tspan></text>
+    <text x="20" y="566" class="lbl-sm">• Під час пакування ніжки стійок направляти до торцевого дна</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- RIGHT COLUMN MIDDLE: CONCENTRIC END-CAP DISCS (EXACT 1:10 SCALE!)      -->
+  <!-- cx = 1472, cy = 965 -> Ø27.5 (r=137.5), Ø25.0 (r=125), Ø24.0 (r=120)   -->
+  <!-- ====================================================================== -->
+  <g transform="translate(1255, 800)">
+    <rect x="0" y="0" width="435" height="440" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="217" y="30" class="lbl-bold" font-size="15" text-anchor="middle">КРУГЛІ ДЕТАЛІ ДНА ТА КРИШКИ (1:10)</text>
+    <text x="217" y="48" class="lbl-sm" text-anchor="middle">Концентричні шаблони — вирізаються циркулем</text>
+
+    <g transform="translate(217, 205)">
+      <!-- 3a / 4a Lining circle Ø27.5 cm (r=137.5) -->
+      <circle cx="0" cy="0" r="137.5" class="cut-lining"/>
+      <!-- 3b / 4b Foam circle Ø25.0 cm (r=125) -->
+      <circle cx="0" cy="0" r="125" class="cut-foam" fill-opacity="0.4"/>
+      <!-- 3c HDPE bottom disc Ø24.0 cm (r=120) -->
+      <circle cx="0" cy="0" r="120" class="cut-hdpe" fill-opacity="0.45"/>
+
+      <line x1="-137.5" y1="0" x2="137.5" y2="0" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="0" y1="-137.5" x2="0" y2="137.5" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <text x="0" y="-26" class="lbl-bold" fill="#1e40af" text-anchor="middle">3а / 4а. Підкладка (2 шт.): Ø27.5 см</text>
+      <text x="0" y="-4" class="dim-warn" text-anchor="middle">3б. Піна дна (10 мм, 1 шт.): Ø25.0 см</text>
+      <text x="0" y="16" class="dim-warn" text-anchor="middle">4б. Піна кришки (8 мм, 1 шт.): Ø25.0 см</text>
+      <text x="0" y="38" class="lbl-bold" fill="#0e7490" text-anchor="middle">3в. Пластик HDPE дна (2–3 мм): Ø24.0 см</text>
+    </g>
+
+    <text x="20" y="378" class="lbl-sm">• Підкладка дна і кришки має припуск 1.5 см (готова Ø24.5 см).</text>
+    <text x="20" y="398" class="lbl-sm">• Піна Ø25.0 см і пластик Ø24.0 см крояться БЕЗ припусків.</text>
+    <text x="20" y="418" class="lbl-sm">• Сендвіч дна: Oxford + ніжки/ручка → Піна 10 мм → HDPE → Підкл.</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- RIGHT COLUMN BOTTOM: POCKET LINING + ASSEMBLY NOTES                    -->
+  <!-- ====================================================================== -->
+  <g transform="translate(1255, 1265)">
+    <rect x="0" y="0" width="435" height="535" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="217" y="32" class="lbl-bold" font-size="15" text-anchor="middle">ПІДКЛАДКА КИШЕНІ ТА ДРІБНІ ПІНИ</text>
+
+    <text x="22" y="64" class="lbl-bold" fill="#1e40af">Підкладка зовнішньої кишені (Oxford 210D):</text>
+    <text x="22" y="86" class="lbl">• 7а-п Передня стінка: <tspan font-weight="700">47.0 × 19.0 см</tspan> (1 шт., R2.5 см)</text>
+    <text x="22" y="108" class="lbl">• 7б-п Верхній ботаник: <tspan font-weight="700">61.0 × 4.5 см</tspan> (2 шт.)</text>
+    <text x="22" y="130" class="lbl">• 7в-п Нижній ботаник: <tspan font-weight="700">61.0 × 9.0 см</tspan> (1 шт.)</text>
+
+    <line x1="22" y1="150" x2="413" y2="150" stroke="#cbd5e1"/>
+
+    <text x="22" y="178" class="lbl-bold" fill="#b45309">Додаткові ущільнювачі (піна 4–8 мм, без прип.):</text>
+    <text x="22" y="200" class="lbl">• 7г Піна передньої стінки кишені (4–5 мм): <tspan font-weight="700">43.0 × 15.0 см</tspan></text>
+    <text x="22" y="222" class="lbl">• 8а Піна в накладку ручок (4 мм): <tspan font-weight="700">11.5 × 10.5 см</tspan></text>
+    <text x="22" y="244" class="lbl">• 9а Піна в наплічник (8 мм): <tspan font-weight="700">25.0 × 6.5 см</tspan></text>
+
+    <line x1="22" y1="266" x2="413" y2="266" stroke="#cbd5e1"/>
+
+    <text x="22" y="294" class="lbl-bold" fill="#0f172a">ЯК ЛЕГКО ЗШИТИ Y-РОЗДІЛЮВАЧ:</text>
+    <text x="22" y="320" class="lbl">1. Складіть кожне з 3 крил (109×27 см) вздовж навпіл,</text>
+    <text x="22" y="338" class="lbl">   вшийте всередину піну 4 мм (105×11 см), закрийте торці.</text>
+    <text x="22" y="362" class="lbl">2. Складіть 3 готові крила разом по лінії згину та</text>
+    <text x="22" y="380" class="lbl">   прострочіть усі 3 вздовж центральної осі (відступ 5 мм).</text>
+    <text x="22" y="404" class="lbl">3. Розкладіть плоску підкладку корпуса (115×80 см).</text>
+    <text x="22" y="422" class="lbl">   Пришийте вільний край крила №2 на лінію 27.2 см,</text>
+    <text x="22" y="440" class="lbl">   а крила №3 — на лінію 52.8 см (працювати дуже легко!).</text>
+    <text x="22" y="464" class="lbl">4. Пришийте кишеню-рукав 2а (під пластик дна) на</text>
+    <text x="22" y="482" class="lbl">   нижній сектор підкладки, потім зшийте підкладку в трубу,</text>
+    <text x="22" y="500" class="lbl">   вклавши у шов вільний край крила №1 (лінія 1.5 см).</text>
+  </g>
+
+  <!-- RIGHT COLUMN VERY BOTTOM: HARDWARE QUICK CHECK -->
+  <g transform="translate(1255, 1825)">
+    <rect x="0" y="0" width="435" height="510" rx="10" fill="#0f172a"/>
+    <text x="217" y="34" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#fbbf24" text-anchor="middle">ФУРНІТУРА ТА КОМПЛЕКТАЦІЯ</text>
+    <text x="24" y="68" font-family="Segoe UI, Arial" font-size="13" fill="#e2e8f0">1. Блискавка №10 спіральна (кришка):</text>
+    <text x="36" y="88" font-family="Segoe UI, Arial" font-size="12.5" fill="#94a3b8">• довжина 70 см + 2 посилених бігунки №10</text>
+    <text x="24" y="118" font-family="Segoe UI, Arial" font-size="13" fill="#e2e8f0">2. Блискавка №8 спіральна (кишеня):</text>
+    <text x="36" y="138" font-family="Segoe UI, Arial" font-size="12.5" fill="#94a3b8">• довжина 60 см + 2 бігунки №8</text>
+    <text x="24" y="168" font-family="Segoe UI, Arial" font-size="13" fill="#e2e8f0">3. Силова фурнітура 40 мм (МЕТАЛ):</text>
+    <text x="36" y="188" font-family="Segoe UI, Arial" font-size="12.5" fill="#94a3b8">• 2 півкільця (D-кільця) 40 мм</text>
+    <text x="36" y="208" font-family="Segoe UI, Arial" font-size="12.5" fill="#94a3b8">• 2 карабіни 40 мм + 1 трищілинна рамка 40 мм</text>
+    <text x="24" y="238" font-family="Segoe UI, Arial" font-size="13" fill="#e2e8f0">4. Ніжки-пуклі гумові (на дно):</text>
+    <text x="36" y="258" font-family="Segoe UI, Arial" font-size="12.5" fill="#94a3b8">• 4 шт. (кріплення на гвинт М4/М5 або заклепки)</text>
+    <text x="24" y="288" font-family="Segoe UI, Arial" font-size="13" fill="#e2e8f0">5. Липучка (велкро) 25 мм:</text>
+    <text x="36" y="308" font-family="Segoe UI, Arial" font-size="12.5" fill="#94a3b8">• 30 см (12 см на накладку ручок + 14 см клапан HDPE)</text>
+    <text x="24" y="338" font-family="Segoe UI, Arial" font-size="13" fill="#e2e8f0">6. Армовані нитки та голки:</text>
+    <text x="36" y="358" font-family="Segoe UI, Arial" font-size="12.5" fill="#94a3b8">• Нитки капронові / титан №40 або №30 (2 котушки)</text>
+    <text x="36" y="378" font-family="Segoe UI, Arial" font-size="12.5" fill="#94a3b8">• Голки №100–110 (Jeans / Heavy Duty)</text>
+    <text x="24" y="408" font-family="Segoe UI, Arial" font-size="13" fill="#e2e8f0">7. Кант (кедер) для торців (опційно):</text>
+    <text x="36" y="428" font-family="Segoe UI, Arial" font-size="12.5" fill="#94a3b8">• 1.8 м (додає ідеальну круглу форму дну й кришці)</text>
+    <text x="24" y="468" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#38bdf8">Орієнтовна вага готової сумки: ~1.35 кг</text>
+    <text x="24" y="490" font-family="Segoe UI, Arial" font-size="12" fill="#94a3b8">Розрахована на робоче навантаження до 15 кг</text>
+  </g>
+</svg>
